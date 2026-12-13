@@ -81,3 +81,9 @@ None of this is done; this is the list, not a claim.
 * **`scripts/check-www-port.js`** counts what the page now has (18 + 10 + 25, six code spans, ten menu links, 16 frames, 11 cairns). Two of its expectations had been left behind by earlier syncs and failed on the unchanged port: the three final numbers and the data's hash were written out in the script; they are now read from the data file. Run here (Linux x86-64, headless Chromium): every check passes but "the copy button of the commands copies them", which fails the same way on the commit before this one.
 * **Not re-measured:** `parity.md`, `pixel.md`, `cost.md` and the figures above are of the earlier page; the new section is in none of them.
 
+
+## Synced 2026-12-13 (cancho-www `claude/site-2026-12`)
+
+* **The data moved**: 38 projects (13 new, with spots on the map in `islands/map.js`, whose sheet is 100 units taller for them), cancho 0.1.2, cancho-os on two boards, the compiler's own backend. No project is a design only now, so the filter "Only what exists", its count and the legend's dotted rock are gone.
+* **The page says what works.** The title, the description and the lead say what cancho is for; the third evidence column is "Before you rely on it" (pre-1.0, TLS and SSH not reviewed, what the report does not say). The menus link to `cancho.dev/videos/`, a page of cancho-www.
+* `scripts/check-www-port.js` counts claims, paths and projects from the data file instead of holding the numbers.

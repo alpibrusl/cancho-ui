@@ -1,8 +1,8 @@
 # cancho
 
-> Tools built for agents, not adapted from humans: a native systems language, and the ecosystem built with it, where trust comes from verification, not comprehension.
+> See what a program can touch before you run it. cancho is a systems programming language whose compiler says what code may do, and the tools built with it, for software written by AI agents and checked by machines.
 
-Status: pre-1.0. Alpha products are built with it; the compiler is written in cancho, with no Rust, release 0.1.1, built from a committed seed with clang alone; it writes code with LLVM for Linux and macOS, and a backend of its own is started and generates no code yet. cancho-os, an operating system written in cancho with no Linux and no C, has booted one real Raspberry Pi 4. See the roadmap for what is open.
+Status, 2026-12-13: cancho 0.1.2, pre-1.0. The compiler is written in cancho, builds from a committed seed with clang alone and reproduces itself byte for byte. It writes code for Linux (x86-64, aarch64) and macOS (Apple silicon), with LLVM by default and with a backend of its own (`--backend native`). cancho-os, an operating system written in cancho with no Linux and no C under it, runs on a Raspberry Pi 4 and a Raspberry Pi 5.
 
 Manifesto (the idea behind it): https://alpibru.com/manifesto
 Source: https://github.com/alpibrusl/cancho
@@ -10,6 +10,7 @@ Docs: https://alpibrusl.github.io/cancho/
 Roadmap: https://alpibrusl.github.io/cancho/ROADMAP.html
 Writing cancho programs (agents): https://github.com/alpibrusl/cancho/blob/main/AGENTS.md
 This site as Markdown: https://cancho.dev/agents.md
+Videos, each with the recording of its real commands: https://cancho.dev/videos/
 Everything in one file: https://cancho.dev/llms-full.txt
 The ecosystem as JSON: https://cancho.dev/data/ecosystem.json
 
@@ -17,25 +18,38 @@ The ecosystem as JSON: https://cancho.dev/data/ecosystem.json
 
 - [cancho-ui](https://github.com/alpibrusl/cancho-ui) (built): A UI language whose compiler knows what each component is allowed to do. Builds JavaScript and DOM. Page: https://alpibrusl.github.io/cancho-ui/
 - [cancho-hooks](https://github.com/alpibrusl/cancho-hooks) (alpha): Webhook delivery: on disk before the 202, signed, retried, dead-lettered and replayable. Page: https://alpibrusl.github.io/cancho-hooks/
-- [cancho-cache](https://github.com/alpibrusl/cancho-cache) (alpha): Redis-compatible cache over RESP2 and RESP3: strings and hashes, expiry and LRU eviction, in a fixed arena. Page: https://alpibrusl.github.io/cancho-cache/
-- [cancho-gateway](https://github.com/alpibrusl/cancho-gateway) (early): An HTTP/1.1 reverse proxy you can audit: strict, bounded request parsing, no FFI, a checkable authority report. Page: https://alpibrusl.github.io/cancho-gateway/
+- [cancho-cache](https://github.com/alpibrusl/cancho-cache) (alpha): Redis-compatible cache over RESP2 and RESP3: strings and hashes, transactions, expiry, six eviction policies and a snapshot that survives a restart, in a fixed arena. Page: https://alpibrusl.github.io/cancho-cache/
+- [cancho-gateway](https://github.com/alpibrusl/cancho-gateway) (early): An HTTP/1.1 reverse proxy you can audit: strict, bounded parsing, TLS 1.3, WebSocket, API keys and JWT, rate limits, pooled upstreams. Page: https://alpibrusl.github.io/cancho-gateway/
 - [cancho-mqtt](https://github.com/alpibrusl/cancho-mqtt) (alpha): An MQTT broker you can reason about: 3.1.1 over plain TCP, QoS 0 to 2, retained messages, wills and persistent sessions, on one thread with bounded memory. Page: https://alpibrusl.github.io/cancho-mqtt/
-- [cancho-dns](https://github.com/alpibrusl/cancho-dns) (early): A forwarding and caching DNS resolver: a bounded packet parser, an answer cache in a fixed arena, no FFI. Page: https://alpibrusl.github.io/cancho-dns/
-- [cancho-oci](https://github.com/alpibrusl/cancho-oci) (alpha): Container images without a daemon: oci-build assembles a reproducible FROM-scratch image from static executables.
+- [cancho-dns](https://github.com/alpibrusl/cancho-dns) (early): A forwarding and caching DNS resolver: a bounded packet parser, UDP and TCP, an answer cache in a fixed arena, an access list and response-rate limiting. Page: https://alpibrusl.github.io/cancho-dns/
+- [cancho-oci](https://github.com/alpibrusl/cancho-oci) (alpha): Container images without a daemon: builds a reproducible FROM-scratch image, combines platforms into one index, and moves images to and from a registry.
 - [cancho-pg](https://github.com/alpibrusl/cancho-pg) (early): PostgreSQL client: v3 protocol, SCRAM-SHA-256, extended queries, TLS, non-blocking pool.
 - [cancho-schema](https://github.com/alpibrusl/cancho-schema) (early): Schemas as data: validation, problem+json errors and JSON Schema 2020-12 from one value.
 - [cancho-web](https://github.com/alpibrusl/cancho-web) (alpha): Typed routes, validated bodies, problem+json errors and an OpenAPI document from one declaration. Page: https://alpibrusl.github.io/cancho-web/
-- [cancho-log](https://github.com/alpibrusl/cancho-log) (early): A durable, segmented, append-only log with crash-safe recovery that cuts off a torn tail.
+- [cancho-log](https://github.com/alpibrusl/cancho-log) (early): A durable, append-only log with crash-safe recovery that cuts off a torn tail, and a hash-chained trail of events that can be verified.
 - [cancho-stats](https://github.com/alpibrusl/cancho-stats) (built): Statistics whose last digit you can check: a command line for describing data and drawing inferences, with exact sums and error bounds written before the code. Page: https://alpibrusl.github.io/cancho-stats/
-- [cancho-ml](https://github.com/alpibrusl/cancho-ml) (alpha): Classical machine learning on tabular data as a command line an agent can read: seven models, one JSON line out, or a named refusal with a repair. Page: https://alpibrusl.github.io/cancho-ml/
-- [cancho-tools](https://github.com/alpibrusl/cancho-tools) (early): Ten small tools for agents (seek, list, peek, jsonq, tally, hash, write, replace, move, archive) and one opt-in, run. JSON out, tagged refusals that often carry a repair. Page: https://alpibrusl.github.io/cancho-tools/
+- [cancho-ml](https://github.com/alpibrusl/cancho-ml) (alpha): Classical machine learning on tabular data as a command line an agent can read: eight models, one JSON line out, or a named refusal with a repair. Page: https://alpibrusl.github.io/cancho-ml/
+- [cancho-tools](https://github.com/alpibrusl/cancho-tools) (early): Twelve small tools for agents (seek, list, peek, jsonq, tally, hash, write, replace, move, archive, run, token). JSON out, tagged refusals that often carry a repair. Page: https://alpibrusl.github.io/cancho-tools/
 - [cancho-table](https://github.com/alpibrusl/cancho-table) (early): Select, filter, group and aggregate CSV/TSV for agents; bounded, exact, byte-stable. Page: https://alpibrusl.github.io/cancho-table/
-- [cancho-os](https://github.com/alpibrusl/cancho-os) (built): An operating system written in cancho, on bare metal: no Linux or libc under it and no C in it. The drivers, the page tables, the network stack, SSH and the shell are cancho; what is not is one page of boot assembly and the board’s firmware. Page: https://alpibrusl.github.io/cancho-os/
-- [cancho-robot](https://github.com/alpibrusl/cancho-robot) (design): A robot arm controller: the Feetech servo bus, SO-101 kinematics and a safety core every motion goes through. Page: https://alpibrusl.github.io/cancho-robot/
+- [cancho-os](https://github.com/alpibrusl/cancho-os) (built): An operating system for agents, on bare metal: no Linux, no libc and no C under it. A person lends an agent a key, a place to read and a place to write; everything is recorded, and what it changed can be put back. Page: https://alpibrusl.github.io/cancho-os/
+- [cancho-robot](https://github.com/alpibrusl/cancho-robot) (built): A robot arm controller whose authority you can check: the Feetech servo bus, calibration, SO-101 kinematics and a safety core that judges every motion. Page: https://alpibrusl.github.io/cancho-robot/
 - [cancho-gpu](https://github.com/alpibrusl/cancho-gpu) (built): A compiler for typed tile kernels (.chx) to CUDA C and Metal, written in cancho. On a Metal GPU its kernels run and train language models, and make images, video and transcripts of speech. Page: https://alpibrusl.github.io/cancho-gpu/
 - [cancho-code](https://github.com/alpibrusl/cancho-code) (built): An AI coding assistant that proves its work: the cancho compiler checks every piece the model writes, and a task is done only when the compiler and the task's own examples say so. Page: https://alpibrusl.github.io/cancho-code/
 - [cancho-forge](https://github.com/alpibrusl/cancho-forge) (built): An agent-run software company you can audit: state, budgets, approvals and evidence are kept by the runtime, and a worker cannot accept its own work. Page: https://alpibrusl.github.io/cancho-forge/
 - [cancho-hdl](https://github.com/alpibrusl/cancho-hdl) (built): One .chw file declares the software/hardware boundary (registers, fields, interrupts, DMA); it is checked, and a C header, device tree, SystemVerilog RTL and CMSIS-SVD are generated from it. Page: https://alpibrusl.github.io/cancho-hdl/
-- [cancho-client-gen](https://github.com/alpibrusl/cancho-client-gen) (built): Reads the OpenAPI 3.1 document that cancho-web generates and writes strictly typed clients; the contract, both ways.
-- [cancho-fetch](https://github.com/alpibrusl/cancho-fetch) (design): An agent-safe fetch: HTTP and HTTPS to a fixed, built-in list of hosts, with the list in the binary's authority row instead of a flag.
-- [cancho-mqtt-client](https://github.com/alpibrusl/cancho-mqtt-client) (design): An MQTT 3.1.1 client library: connect, publish, subscribe, will, QoS 0 and 1, and a reconnect with bounded backoff. The other half of cancho-mqtt.
+- [cancho-client-gen](https://github.com/alpibrusl/cancho-client-gen) (built): Reads the OpenAPI 3.1 document that cancho-web generates and writes strictly typed clients; the contract, both ways. Page: https://alpibrusl.github.io/cancho-client-gen/
+- [cancho-fetch](https://github.com/alpibrusl/cancho-fetch) (alpha): An agent-safe fetch: HTTP and HTTPS to a fixed, built-in list of hosts, with the list in the binary’s authority row instead of a flag.
+- [cancho-mqtt-client](https://github.com/alpibrusl/cancho-mqtt-client) (built): An MQTT 3.1.1 client library: connect, publish, subscribe, will, QoS 0 and 1, and a reconnect with bounded backoff. The other half of cancho-mqtt.
+- [cancho-db](https://github.com/alpibrusl/cancho-db) (built): A database that speaks PostgreSQL’s protocol and whose every write is checkable: each transaction is a signed, hash-chained commit that records who wrote, under which capability, and what the statements did. Page: https://alpibrusl.github.io/cancho-db/
+- [cancho-chain](https://github.com/alpibrusl/cancho-chain) (built): An authority and execution layer for blockchain agents: the agent proposes, a separate policy decides, and a signer in its own process signs only the exact bytes approved. Page: https://alpibrusl.github.io/cancho-chain/
+- [cancho-ssh](https://github.com/alpibrusl/cancho-ssh) (built): An SSH server that owns no socket, no clock, no file and no heap: bytes in, bytes out. OpenSSH, asyncssh, Dropbear and paramiko log in to it, and cancho-os puts its shell on the network with it. Page: https://alpibrusl.github.io/cancho-ssh/
+- [cancho-agent](https://github.com/alpibrusl/cancho-agent) (built): A provider-neutral agent library: OpenAI-compatible and Anthropic adapters, the tool loop, and an MCP client over stdio and HTTP. All of it testable without a model.
+- [cancho-token](https://github.com/alpibrusl/cancho-token) (built): Capability tokens: a chain of Ed25519-signed blocks that its holder can only make narrower, offline. cancho-db and cancho-os both read it.
+- [cancho-money](https://github.com/alpibrusl/cancho-money) (alpha): Exact decimal money: integer minor units and ISO 4217 currencies, no floats, and mixing currencies is refused.
+- [cancho-tz](https://github.com/alpibrusl/cancho-tz) (alpha): IANA time zones, with the hours that happen twice and the ones that never do. Agrees with CPython’s zoneinfo on 537,088 instants over 345 zones.
+- [cancho-plot](https://github.com/alpibrusl/cancho-plot) (built): Plots as a command line: data in on standard input, SVG or a chart in plain text out. Page: https://alpibrusl.github.io/cancho-plot/
+- [cancho-opt](https://github.com/alpibrusl/cancho-opt) (built): Numerical optimisation as a command line: Nelder-Mead that follows SciPy’s bit for bit, BFGS, and SPSA for noisy objectives. Page: https://alpibrusl.github.io/cancho-opt/
+- [cancho-solve](https://github.com/alpibrusl/cancho-solve) (built): Linear and mixed-integer models in a small text language, checked before anything is solved, with an answer that can be verified on its own. Page: https://alpibrusl.github.io/cancho-solve/
+- [cancho-flow](https://github.com/alpibrusl/cancho-flow) (early): Runs a program as a recorded step: what went in, which program ran and what came out, as a content-addressed record you can check against the files later. Page: https://alpibrusl.github.io/cancho-flow/
+- [cancho-rl](https://github.com/alpibrusl/cancho-rl) (built): Reinforcement learning for language models on a Metal GPU: sampling, grading and the policy-gradient loop, driven from cancho and reproducible bit for bit. Page: https://alpibrusl.github.io/cancho-rl/
+- [cancho-quantum](https://github.com/alpibrusl/cancho-quantum) (built): A quantum state-vector simulator where a qubit is a linear value, so the compiler refuses to copy one or forget one. Noise models and OpenQASM input, checked against Qiskit. Page: https://alpibrusl.github.io/cancho-quantum/

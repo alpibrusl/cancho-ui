@@ -1,14 +1,13 @@
 {
   "name": "cancho",
-  "tagline": "Tools built for agents, not adapted from humans: a native systems language, and the ecosystem built with it, where trust comes from verification, not comprehension.",
-  "as_of": "2026-11-27",
+  "tagline": "See what a program can touch before you run it. cancho is a systems programming language whose compiler says what code may do, and the tools built with it, for software written by AI agents and checked by machines.",
+  "as_of": "2026-12-13",
   "site": "https://cancho.dev/",
   "stages": {
     "working": "Does what its README claims.",
     "alpha": "Runs, may change, not for production.",
     "early": "Built and tested, with named gaps.",
-    "built": "Code exists and is documented; its README does not name a stage.",
-    "design": "A design or plan; little or nothing is built."
+    "built": "Code exists and is documented; its README does not name a stage."
   },
   "kinds": {
     "language": "Language and compiler",
@@ -23,9 +22,10 @@
       "name": "cancho",
       "kind": "language",
       "stage": "built",
-      "summary": "The language and its compiler. The compiler is written in cancho and built from a committed seed with clang alone; no Rust is left in it or in its gate. Release 0.1.1.",
+      "summary": "The language and its compiler, written in cancho. One 1.2 MB file that builds native programs and says what each one can reach. Release 0.1.2.",
       "url": "https://github.com/alpibrusl/cancho",
       "page": "https://alpibrusl.github.io/cancho/",
+      "authority": "`cancho authority` derives it from the program",
       "note": "Pre-1.0."
     },
     {
@@ -46,28 +46,29 @@
       "summary": "Webhook delivery: on disk before the 202, signed, retried, dead-lettered and replayable.",
       "url": "https://github.com/alpibrusl/cancho-hooks",
       "page": "https://alpibrusl.github.io/cancho-hooks/",
-      "note": "Not for production yet."
+      "note": "Alpha."
     },
     {
       "id": "cancho-cache",
       "name": "cancho-cache",
       "kind": "service",
       "stage": "alpha",
-      "summary": "Redis-compatible cache over RESP2 and RESP3: strings and hashes, expiry and LRU eviction, in a fixed arena.",
+      "summary": "Redis-compatible cache over RESP2 and RESP3: strings and hashes, transactions, expiry, six eviction policies and a snapshot that survives a restart, in a fixed arena.",
       "url": "https://github.com/alpibrusl/cancho-cache",
       "page": "https://alpibrusl.github.io/cancho-cache/",
-      "authority": "reads one file (/dev/urandom, for the hash seed); no FFI; checked in CI",
-      "note": "Answers 69 of Redis 7.0's 240 commands; no persistence, replication or TLS; not a Redis replacement."
+      "authority": "no foreign code; it can write only inside the one directory it is given; checked in CI",
+      "note": "Answers 86 of Redis 7.0’s 240 commands, with replies byte-identical to Redis 7.0.15 over 959 test cases."
     },
     {
       "id": "cancho-gateway",
       "name": "cancho-gateway",
       "kind": "service",
       "stage": "early",
-      "summary": "An HTTP/1.1 reverse proxy you can audit: strict, bounded request parsing, no FFI, a checkable authority report.",
+      "summary": "An HTTP/1.1 reverse proxy you can audit: strict, bounded parsing, TLS 1.3, WebSocket, API keys and JWT, rate limits, pooled upstreams.",
       "url": "https://github.com/alpibrusl/cancho-gateway",
       "page": "https://alpibrusl.github.io/cancho-gateway/",
-      "note": "A working slice, not a finished one. The report proves it touches no files and no foreign code; the upstream set is compiled in and enforced by exact match, but the compiler does not vouch for it."
+      "note": "The upstream set is compiled in and enforced by exact match before every connect.",
+      "authority": "no files and no foreign code, held by CI"
     },
     {
       "id": "cancho-mqtt",
@@ -78,27 +79,26 @@
       "url": "https://github.com/alpibrusl/cancho-mqtt",
       "page": "https://alpibrusl.github.io/cancho-mqtt/",
       "authority": "cannot touch a file, dial out or call foreign code (proved by the compiler)",
-      "note": "Alpha, for a trusted network: plain TCP, in memory, no TLS, no long soak run."
+      "note": "Alpha, in memory, over plain TCP: for a network you trust."
     },
     {
       "id": "cancho-dns",
       "name": "cancho-dns",
       "kind": "service",
       "stage": "early",
-      "summary": "A forwarding and caching DNS resolver: a bounded packet parser, an answer cache in a fixed arena, no FFI.",
+      "summary": "A forwarding and caching DNS resolver: a bounded packet parser, UDP and TCP, an answer cache in a fixed arena, an access list and response-rate limiting.",
       "url": "https://github.com/alpibrusl/cancho-dns",
       "page": "https://alpibrusl.github.io/cancho-dns/",
-      "note": "Its README still says design stage. Built so far: the codec, a UDP and TCP server, an answer cache, a forwarder and an access list with response-rate limiting. No benchmark yet."
+      "authority": "no foreign code, no processes, and no file but its entropy source"
     },
     {
       "id": "cancho-oci",
       "name": "cancho-oci",
       "kind": "service",
       "stage": "alpha",
-      "summary": "Container images without a daemon: oci-build assembles a reproducible FROM-scratch image from static executables.",
+      "summary": "Container images without a daemon: builds a reproducible FROM-scratch image, combines platforms into one index, and moves images to and from a registry.",
       "url": "https://github.com/alpibrusl/cancho-oci",
-      "authority": "no network in its authority report",
-      "note": "Alpha; oci-build works."
+      "authority": "oci-build has no network in its report"
     },
     {
       "id": "cancho-pg",
@@ -129,18 +129,16 @@
       "authority": "one thread, no FFI",
       "rests_on": [
         "cancho-schema"
-      ],
-      "note": "The declaration half of the framework is built."
+      ]
     },
     {
       "id": "cancho-log",
       "name": "cancho-log",
       "kind": "library",
       "stage": "early",
-      "summary": "A durable, segmented, append-only log with crash-safe recovery that cuts off a torn tail.",
+      "summary": "A durable, append-only log with crash-safe recovery that cuts off a torn tail, and a hash-chained trail of events that can be verified.",
       "url": "https://github.com/alpibrusl/cancho-log",
-      "authority": "no FFI",
-      "note": "Append path only; not a Kafka replacement."
+      "authority": "no FFI"
     },
     {
       "id": "cancho-stats",
@@ -149,29 +147,27 @@
       "stage": "built",
       "summary": "Statistics whose last digit you can check: a command line for describing data and drawing inferences, with exact sums and error bounds written before the code.",
       "url": "https://github.com/alpibrusl/cancho-stats",
-      "page": "https://alpibrusl.github.io/cancho-stats/",
-      "note": "Its page replays two real runs of stats describe."
+      "page": "https://alpibrusl.github.io/cancho-stats/"
     },
     {
       "id": "cancho-ml",
       "name": "cancho-ml",
       "kind": "library",
       "stage": "alpha",
-      "summary": "Classical machine learning on tabular data as a command line an agent can read: seven models, one JSON line out, or a named refusal with a repair.",
+      "summary": "Classical machine learning on tabular data as a command line an agent can read: eight models, one JSON line out, or a named refusal with a repair.",
       "url": "https://github.com/alpibrusl/cancho-ml",
       "page": "https://alpibrusl.github.io/cancho-ml/",
-      "note": "Early, alpha, not for production."
+      "note": "Alpha."
     },
     {
       "id": "cancho-tools",
       "name": "cancho-tools",
       "kind": "tool",
       "stage": "early",
-      "summary": "Ten small tools for agents (seek, list, peek, jsonq, tally, hash, write, replace, move, archive) and one opt-in, run. JSON out, tagged refusals that often carry a repair.",
+      "summary": "Twelve small tools for agents (seek, list, peek, jsonq, tally, hash, write, replace, move, archive, run, token). JSON out, tagged refusals that often carry a repair.",
       "url": "https://github.com/alpibrusl/cancho-tools",
       "page": "https://alpibrusl.github.io/cancho-tools/",
-      "authority": "a compiler-proven authority per binary",
-      "note": "Not claimed: that agents do better with them than with the usual tools. That evaluation has not been run."
+      "authority": "a compiler-proven authority per binary"
     },
     {
       "id": "cancho-table",
@@ -190,25 +186,25 @@
       "name": "cancho-os",
       "kind": "edge",
       "stage": "built",
-      "summary": "An operating system written in cancho, on bare metal: no Linux or libc under it and no C in it. The drivers, the page tables, the network stack, SSH and the shell are cancho; what is not is one page of boot assembly and the board’s firmware.",
+      "summary": "An operating system for agents, on bare metal: no Linux, no libc and no C under it. A person lends an agent a key, a place to read and a place to write; everything is recorded, and what it changed can be put back.",
       "url": "https://github.com/alpibrusl/cancho-os",
       "page": "https://alpibrusl.github.io/cancho-os/",
-      "authority": "the kernel has no extern fn and no Ffi, so the report says it never touches foreign code, and it lists the hardware registers the kernel can reach; checked in CI",
+      "authority": "the report lists every hardware register the kernel can reach, and says it never touches foreign code; checked in CI",
       "rests_on": [
         "cancho-tools",
         "cancho-robot"
       ],
-      "note": "Seen on one real Raspberry Pi 4 (one board, one card, one day of sessions); the rest is measured in QEMU. It reads two SO-101 arms and cannot move them. Not yet: separate programs, USB, the Pi 5 (its code has never run)."
+      "note": "Runs on a Raspberry Pi 4 and a Raspberry Pi 5, with Ethernet, Wi-Fi, SSH and a monitor; starts on an x86-64 PC. On the Pi 4 it moves a robot’s wrist through the safety core."
     },
     {
       "id": "cancho-robot",
       "name": "cancho-robot",
       "kind": "edge",
-      "stage": "design",
-      "summary": "A robot arm controller: the Feetech servo bus, SO-101 kinematics and a safety core every motion goes through.",
+      "stage": "built",
+      "summary": "A robot arm controller whose authority you can check: the Feetech servo bus, calibration, SO-101 kinematics and a safety core that judges every motion.",
       "url": "https://github.com/alpibrusl/cancho-robot",
       "page": "https://alpibrusl.github.io/cancho-robot/",
-      "note": "Research, design stage."
+      "note": "Research. 48,000 reads a side from a real robot with no failures, equal to the vendor SDK’s; cancho-os moves an arm through its safety core."
     },
     {
       "id": "cancho-gpu",
@@ -218,7 +214,7 @@
       "summary": "A compiler for typed tile kernels (.chx) to CUDA C and Metal, written in cancho. On a Metal GPU its kernels run and train language models, and make images, video and transcripts of speech.",
       "url": "https://github.com/alpibrusl/cancho-gpu",
       "page": "https://alpibrusl.github.io/cancho-gpu/",
-      "note": "Per its README: Qwen3.8-27B decodes at 27.9 tokens a second, 43.6 with the model’s draft head, against Ollama’s 45.5 in the same run. CUDA is checked against a mock driver: no kernel has run on NVIDIA hardware."
+      "note": "Qwen3.8-27B decodes at 43.6 tokens a second on an M4 Max with the model’s draft head, beside Ollama’s 45.5 in the same run; it also fine-tunes with LoRA and edits pictures."
     },
     {
       "id": "cancho-code",
@@ -228,7 +224,7 @@
       "summary": "An AI coding assistant that proves its work: the cancho compiler checks every piece the model writes, and a task is done only when the compiler and the task's own examples say so.",
       "url": "https://github.com/alpibrusl/cancho-code",
       "page": "https://alpibrusl.github.io/cancho-code/",
-      "note": "Its README reports 38 of 39 units verified on 13 small libraries built from hand-written plans (Claude Haiku 5.5, hidden tests); conditions and caveats are in its eval/results."
+      "note": "Its README reports 38 of 39 units verified on 13 small libraries built from hand-written plans (Claude Haiku 5.5, hidden tests); conditions are in its eval/results."
     },
     {
       "id": "cancho-forge",
@@ -238,8 +234,8 @@
       "summary": "An agent-run software company you can audit: state, budgets, approvals and evidence are kept by the runtime, and a worker cannot accept its own work.",
       "url": "https://github.com/alpibrusl/cancho-forge",
       "page": "https://alpibrusl.github.io/cancho-forge/",
-      "authority": "the dispatcher holds an Exec narrowed to the worker's own programs; no filesystem, no network (Milestone 0 spike)",
-      "note": "Milestone 1's core only: a task state machine, an append-only journal with crash recovery, snapshots, and a read-only status and history."
+      "authority": "the dispatcher can start only the worker’s own programs",
+      "note": "An append-only journal that recovers from a kill at every crash point, and a step is accepted only when a check Forge runs itself passes."
     },
     {
       "id": "cancho-hdl",
@@ -249,7 +245,7 @@
       "summary": "One .chw file declares the software/hardware boundary (registers, fields, interrupts, DMA); it is checked, and a C header, device tree, SystemVerilog RTL and CMSIS-SVD are generated from it.",
       "url": "https://github.com/alpibrusl/cancho-hdl",
       "page": "https://alpibrusl.github.io/cancho-hdl/",
-      "note": "Being ported from Python to cancho: the parser, validator and checker are ported; the generators, diff and report are still Python."
+      "note": "One cancho program: parse, validate, check, generate (five targets), diff, impact and report."
     },
     {
       "id": "cancho-client-gen",
@@ -261,61 +257,184 @@
       "authority": "the clients it writes make no foreign call",
       "rests_on": [
         "cancho-web"
-      ]
+      ],
+      "page": "https://alpibrusl.github.io/cancho-client-gen/"
     },
     {
       "id": "cancho-fetch",
       "name": "cancho-fetch",
       "kind": "tool",
-      "stage": "design",
-      "summary": "An agent-safe fetch: HTTP and HTTPS to a fixed, built-in list of hosts, with the list in the binary's authority row instead of a flag.",
+      "stage": "alpha",
+      "summary": "An agent-safe fetch: HTTP and HTTPS to a fixed, built-in list of hosts, with the list in the binary’s authority row instead of a flag.",
       "url": "https://github.com/alpibrusl/cancho-fetch",
       "rests_on": [
         "cancho-tools"
       ],
-      "note": "Design only; the host matching it needs is in review in cancho (#561)."
+      "note": "Alpha. Get, head, post, put, patch and delete, per-host credentials and an MCP server.",
+      "authority": "one `net_out` label per host, and nothing else reaches the network"
     },
     {
       "id": "cancho-mqtt-client",
       "name": "cancho-mqtt-client",
       "kind": "library",
-      "stage": "design",
+      "stage": "built",
       "summary": "An MQTT 3.1.1 client library: connect, publish, subscribe, will, QoS 0 and 1, and a reconnect with bounded backoff. The other half of cancho-mqtt.",
       "url": "https://github.com/alpibrusl/cancho-mqtt-client"
+    },
+    {
+      "id": "cancho-db",
+      "name": "cancho-db",
+      "kind": "service",
+      "stage": "built",
+      "summary": "A database that speaks PostgreSQL’s protocol and whose every write is checkable: each transaction is a signed, hash-chained commit that records who wrote, under which capability, and what the statements did.",
+      "url": "https://github.com/alpibrusl/cancho-db",
+      "page": "https://alpibrusl.github.io/cancho-db/",
+      "note": "Branches, checked merges and capability tokens for agents; three independent verifiers (cancho, Python, Go) agree on 467 golden vectors.",
+      "rests_on": [
+        "cancho-token"
+      ]
+    },
+    {
+      "id": "cancho-chain",
+      "name": "cancho-chain",
+      "kind": "service",
+      "stage": "built",
+      "summary": "An authority and execution layer for blockchain agents: the agent proposes, a separate policy decides, and a signer in its own process signs only the exact bytes approved.",
+      "url": "https://github.com/alpibrusl/cancho-chain",
+      "page": "https://alpibrusl.github.io/cancho-chain/",
+      "note": "Research, run against mock nodes."
+    },
+    {
+      "id": "cancho-ssh",
+      "name": "cancho-ssh",
+      "kind": "library",
+      "stage": "built",
+      "summary": "An SSH server that owns no socket, no clock, no file and no heap: bytes in, bytes out. OpenSSH, asyncssh, Dropbear and paramiko log in to it, and cancho-os puts its shell on the network with it.",
+      "url": "https://github.com/alpibrusl/cancho-ssh",
+      "page": "https://alpibrusl.github.io/cancho-ssh/"
+    },
+    {
+      "id": "cancho-agent",
+      "name": "cancho-agent",
+      "kind": "library",
+      "stage": "built",
+      "summary": "A provider-neutral agent library: OpenAI-compatible and Anthropic adapters, the tool loop, and an MCP client over stdio and HTTP. All of it testable without a model.",
+      "url": "https://github.com/alpibrusl/cancho-agent"
+    },
+    {
+      "id": "cancho-token",
+      "name": "cancho-token",
+      "kind": "library",
+      "stage": "built",
+      "summary": "Capability tokens: a chain of Ed25519-signed blocks that its holder can only make narrower, offline. cancho-db and cancho-os both read it.",
+      "url": "https://github.com/alpibrusl/cancho-token"
+    },
+    {
+      "id": "cancho-money",
+      "name": "cancho-money",
+      "kind": "library",
+      "stage": "alpha",
+      "summary": "Exact decimal money: integer minor units and ISO 4217 currencies, no floats, and mixing currencies is refused.",
+      "url": "https://github.com/alpibrusl/cancho-money"
+    },
+    {
+      "id": "cancho-tz",
+      "name": "cancho-tz",
+      "kind": "library",
+      "stage": "alpha",
+      "summary": "IANA time zones, with the hours that happen twice and the ones that never do. Agrees with CPython’s zoneinfo on 537,088 instants over 345 zones.",
+      "url": "https://github.com/alpibrusl/cancho-tz"
+    },
+    {
+      "id": "cancho-plot",
+      "name": "cancho-plot",
+      "kind": "tool",
+      "stage": "built",
+      "summary": "Plots as a command line: data in on standard input, SVG or a chart in plain text out.",
+      "url": "https://github.com/alpibrusl/cancho-plot",
+      "page": "https://alpibrusl.github.io/cancho-plot/"
+    },
+    {
+      "id": "cancho-opt",
+      "name": "cancho-opt",
+      "kind": "tool",
+      "stage": "built",
+      "summary": "Numerical optimisation as a command line: Nelder-Mead that follows SciPy’s bit for bit, BFGS, and SPSA for noisy objectives.",
+      "url": "https://github.com/alpibrusl/cancho-opt",
+      "page": "https://alpibrusl.github.io/cancho-opt/"
+    },
+    {
+      "id": "cancho-solve",
+      "name": "cancho-solve",
+      "kind": "tool",
+      "stage": "built",
+      "summary": "Linear and mixed-integer models in a small text language, checked before anything is solved, with an answer that can be verified on its own.",
+      "url": "https://github.com/alpibrusl/cancho-solve",
+      "page": "https://alpibrusl.github.io/cancho-solve/"
+    },
+    {
+      "id": "cancho-flow",
+      "name": "cancho-flow",
+      "kind": "tool",
+      "stage": "early",
+      "summary": "Runs a program as a recorded step: what went in, which program ran and what came out, as a content-addressed record you can check against the files later.",
+      "url": "https://github.com/alpibrusl/cancho-flow",
+      "page": "https://alpibrusl.github.io/cancho-flow/"
+    },
+    {
+      "id": "cancho-rl",
+      "name": "cancho-rl",
+      "kind": "edge",
+      "stage": "built",
+      "summary": "Reinforcement learning for language models on a Metal GPU: sampling, grading and the policy-gradient loop, driven from cancho and reproducible bit for bit.",
+      "url": "https://github.com/alpibrusl/cancho-rl",
+      "page": "https://alpibrusl.github.io/cancho-rl/",
+      "rests_on": [
+        "cancho-gpu"
+      ]
+    },
+    {
+      "id": "cancho-quantum",
+      "name": "cancho-quantum",
+      "kind": "edge",
+      "stage": "built",
+      "summary": "A quantum state-vector simulator where a qubit is a linear value, so the compiler refuses to copy one or forget one. Noise models and OpenQASM input, checked against Qiskit.",
+      "url": "https://github.com/alpibrusl/cancho-quantum",
+      "page": "https://alpibrusl.github.io/cancho-quantum/"
     }
   ],
   "measured": {
-    "date": "2026-11-27",
-    "platform": "Linux x86-64, the compiler built from the committed seed; CI runs the same gate on linux-x86_64 and macOS aarch64",
-    "source": "https://github.com/alpibrusl/cancho/blob/main/docs/gate.md",
-    "record": "https://alpibrusl.github.io/cancho/gate.html",
+    "date": "2026-12-12",
+    "platform": "the gate of cancho 1f8eb189, in CI",
+    "source": "https://github.com/alpibrusl/cancho/actions/runs/49019288178",
+    "record": "https://github.com/alpibrusl/cancho/blob/main/docs/gate.md",
     "figures": [
       {
         "id": "conformance",
         "passed": 133,
         "of": 134,
-        "what": "programs that must be accepted are built and run with the output their directives state, by the gate on every push; the one left out is a program the compiler cannot build yet"
+        "what": "programs that must be accepted are built and run with the output their directives state, by the gate on every push"
       },
       {
         "id": "refusals",
-        "passed": 437,
-        "of": 446,
-        "what": "programs that must be refused are refused, each by the rule its file names, by the gate on every push; the 9 left out name a WebAssembly target, which the compiler has not"
+        "passed": 439,
+        "of": 448,
+        "what": "programs that must be refused are refused, each by the rule its file names, by the gate on every push; the other 9 are for a WebAssembly target"
       },
       {
         "id": "rules",
-        "value": 59,
+        "value": 58,
         "what": "named rules the refusal programs exercise, stable tags a program can match on"
       }
     ]
   },
   "manifesto": "https://alpibru.com/manifesto",
   "verifies": {
-    "stamp": "Counted at cancho 39afb52, 2026-11-27. Each line links its evidence; a claim found false is corrected here, in place.",
+    "stamp": "Counted at cancho 1f8eb189, 2026-12-12. Each line links its evidence; a claim found false is corrected here, in place.",
     "disclaimer": "A passing check shows that the checks listed here passed. It does not show a program is correct or secure in every respect, and tests exercise the behaviour they cover, not all behaviour. None of this is a certification, and no independent audit is claimed.",
     "compiler": [
       {
-        "claim": "A value is consumed exactly once. A resource left unconsumed is refused as `linear-value-unconsumed` (19 refusal fixtures).",
+        "claim": "A value is consumed exactly once. A resource left unconsumed is refused as `linear-value-unconsumed` (28 refusal fixtures).",
         "evidence": [
           [
             "rule fixtures",
@@ -324,7 +443,7 @@
         ]
       },
       {
-        "claim": "Effect rows are exact. Performing an effect the signature does not declare is refused as `effect-not-declared` (12 fixtures); declaring one that is not performed is refused too.",
+        "claim": "Effect rows are exact. Performing an effect the signature does not declare is refused as `effect-not-declared` (43 fixtures); declaring one that is not performed is refused too.",
         "evidence": [
           [
             "rule fixtures",
@@ -370,7 +489,7 @@
     ],
     "tests": [
       {
-        "claim": "446 refusal fixtures, each naming the rule it must be refused with, and 134 accepting programs.",
+        "claim": "448 refusal fixtures, each naming the rule it must be refused with, and 134 accepting programs.",
         "evidence": [
           [
             "tests/reject",
@@ -383,7 +502,7 @@
         ]
       },
       {
-        "claim": "The fixtures are real programs, built and run; the gate (format, file budget, links, the seed, the fixtures, the compiler’s tests) is written in cancho and shell, with no Rust, and runs on linux-x86_64 and darwin-aarch64.",
+        "claim": "The fixtures are real programs, built and run; the gate (format, file budget, links, the seed, the fixtures, the compiler’s tests) is written in cancho and shell, and runs on Linux and macOS.",
         "evidence": [
           [
             "the gate",
@@ -431,14 +550,14 @@
         ]
       },
       {
-        "claim": "The gate builds the compiler from the committed seed, requires it to reproduce itself byte for byte, and passes 133 of the 134 programs that must be accepted and 437 of the 446 that must be refused by the rule they name; the ten it leaves out are listed with their reasons (measured 2026-11-27, Linux x86-64).",
+        "claim": "The gate builds the compiler from the committed seed and requires it to reproduce itself byte for byte. On aarch64 Linux the compiler also builds itself with its own backend, with no LLVM and no linker, and that compiler passes the same fixtures.",
         "evidence": [
           [
-            "the gate",
-            "https://alpibrusl.github.io/cancho/gate.html"
+            "the CI run",
+            "https://github.com/alpibrusl/cancho/actions/runs/49019288178"
           ],
           [
-            "what is left out",
+            "what the gate leaves out",
             "https://github.com/alpibrusl/cancho/blob/main/tests/run.known"
           ]
         ]
@@ -446,73 +565,33 @@
     ],
     "open": [
       {
-        "claim": "The compiler writes code with LLVM only, for Linux (x86-64, aarch64) and macOS (Apple silicon), and has no WebAssembly output. A backend of its own is started (a reader and an AArch64 encoder) and generates no code yet.",
-        "evidence": [
-          [
-            "README",
-            "https://github.com/alpibrusl/cancho#install"
-          ],
-          [
-            "native backend",
-            "https://github.com/alpibrusl/cancho/blob/main/docs/native-backend.md"
-          ]
-        ]
-      },
-      {
-        "claim": "cancho-os has run on one real Raspberry Pi 4, for one day of sessions; everything else about it is measured in QEMU. Its Pi 5 code has never run, it cannot move a servo, and an agent’s key has been tried only in QEMU.",
-        "evidence": [
-          [
-            "cancho-os",
-            "https://github.com/alpibrusl/cancho-os#readme"
-          ]
-        ]
-      },
-      {
-        "claim": "Hash stability is not a contract yet: the canonical-AST document is “proposed”, and 39% of this repository’s own historical revisions do not type-check under today’s build.",
-        "evidence": [
-          [
-            "canonical AST",
-            "https://github.com/alpibrusl/cancho/blob/main/docs/canonical-ast.md"
-          ],
-          [
-            "hash stability",
-            "https://github.com/alpibrusl/cancho/blob/main/docs/hash-stability.md"
-          ]
-        ]
-      },
-      {
-        "claim": "A cancho program has one network bound shared by listening and connecting, so a proxy’s authority report cannot say which upstreams it reaches; cancho-gateway enforces its compiled-in list by exact match and tests it, but the compiler does not vouch for it.",
-        "evidence": [
-          [
-            "cancho-gateway",
-            "https://github.com/alpibrusl/cancho-gateway"
-          ]
-        ]
-      },
-      {
-        "claim": "The TLS stack is not independently reviewed (stated in cancho-fetch’s README).",
-        "evidence": [
-          [
-            "cancho-fetch",
-            "https://github.com/alpibrusl/cancho-fetch"
-          ]
-        ]
-      },
-      {
-        "claim": "Not evaluated: whether agents do better with cancho-tools than with the usual tools. That needs an agent-in-the-loop evaluation that has not been run.",
-        "evidence": [
-          [
-            "cancho#228",
-            "https://github.com/alpibrusl/cancho/issues/228"
-          ]
-        ]
-      },
-      {
-        "claim": "Pre-1.0, and its own README says it is not a usable language yet.",
+        "claim": "cancho is pre-1.0: the language is still growing, and a dependency is a hash, so what you pinned does not change under you.",
         "evidence": [
           [
             "README",
             "https://github.com/alpibrusl/cancho#readme"
+          ]
+        ]
+      },
+      {
+        "claim": "The TLS and SSH stacks are written in cancho and have not had an independent review. Use them on a network you trust.",
+        "evidence": [
+          [
+            "cancho-fetch",
+            "https://github.com/alpibrusl/cancho-fetch#readme"
+          ],
+          [
+            "cancho-ssh",
+            "https://github.com/alpibrusl/cancho-ssh#readme"
+          ]
+        ]
+      },
+      {
+        "claim": "The authority report says what a program can reach, not whether what it does there is right. When foreign code is reachable it says “unbounded”.",
+        "evidence": [
+          [
+            "authority",
+            "https://github.com/alpibrusl/cancho/blob/main/docs/authority.md"
           ]
         ]
       }
@@ -532,7 +611,7 @@
         },
         {
           "id": "cancho-code",
-          "can": "In its own evaluation (Claude Haiku 5.5, hidden tests), 13 small libraries from hand-written plans finished 38 of 39 units; conditions and caveats are in its eval/results.",
+          "can": "Turns a brief into small units and builds each one until the compiler and its examples agree; 38 of 39 units on 13 small libraries in its own evaluation.",
           "next": "Paste its agent prompt into your coding agent",
           "next_url": "https://github.com/alpibrusl/cancho-code/blob/main/docs/agent-prompt.md"
         },
@@ -550,14 +629,20 @@
       "blurb": "Services and tools written in cancho, each with an authority report the compiler derives.",
       "entries": [
         {
+          "id": "cancho-db",
+          "can": "Gives each agent a token and a branch of your data, refuses what the token does not allow, and signs every commit. psql connects to it.",
+          "next": "Watch agents run a shop on it",
+          "next_url": "https://alpibrusl.github.io/cancho-db/#story"
+        },
+        {
           "id": "cancho-hooks",
-          "can": "An event is on disk before the 202 answer, then signed (Standard Webhooks), retried and replayable. No 24-hour soak has completed yet.",
+          "can": "An event is on disk before the 202 answer, then signed (Standard Webhooks), retried and replayable.",
           "next": "Read its landing page",
           "next_url": "https://alpibrusl.github.io/cancho-hooks/"
         },
         {
           "id": "cancho-cache",
-          "can": "Answers 69 of Redis 7.0’s 240 commands over RESP2 and RESP3; its authority report, checked in CI, names the one file it reads.",
+          "can": "Answers 86 of Redis 7.0’s commands over RESP2 and RESP3, byte for byte as Redis does in its tests.",
           "next": "Try it from redis-cli",
           "next_url": "https://github.com/alpibrusl/cancho-cache#readme"
         },
@@ -572,11 +657,11 @@
     {
       "id": "boundaries",
       "title": "Explore new computing boundaries",
-      "blurb": "Hardware, GPUs, robotics and an operating system. Experimental: read each status before you rely on it.",
+      "blurb": "Hardware, GPUs, robotics and an operating system.",
       "entries": [
         {
           "id": "cancho-os",
-          "can": "Booted a real Raspberry Pi 4 and gave its shell over SSH, with no Linux, no libc and no C; every change to a file keeps the old version and a line in a record of who made it.",
+          "can": "Runs on a Raspberry Pi 4 and 5 with no Linux and no C. An agent reaches only what it was lent, and every change keeps the old version and a line in the record.",
           "next": "Read where it stands",
           "next_url": "https://github.com/alpibrusl/cancho-os#readme"
         },
@@ -588,14 +673,14 @@
         },
         {
           "id": "cancho-gpu",
-          "can": "CUDA C and Metal for 433 test cases (403 emit, 30 refused) are held byte for byte to recorded output, which first agreed with an independent implementation’s on 218 cases.",
+          "can": "Compiles typed kernels to Metal and CUDA C; on a Mac they run a 27B language model, fine-tune smaller ones, and edit pictures.",
           "next": "Read its landing page",
           "next_url": "https://alpibrusl.github.io/cancho-gpu/"
         },
         {
           "id": "cancho-robot",
-          "can": "Nothing is built yet: research, design stage.",
-          "next": "Read the plan",
+          "can": "Reads a real two-armed robot and judges every motion with a safety core; cancho-os moves an arm through it.",
+          "next": "Read its landing page",
           "next_url": "https://alpibrusl.github.io/cancho-robot/"
         }
       ]
@@ -603,58 +688,54 @@
   ],
   "highlights": [
     {
-      "title": "The compiler is cancho, and only cancho.",
-      "text": "158 files and about 80,000 lines of it. clang builds a committed seed, the seed builds the compiler, and that compiler builds itself again, byte for byte the same. No Rust is left in the compiler or in its gate; the Rust still in the repository is comparison code (the other side of three benchmarks, of the TLS interop scripts and of one float test).",
+      "title": "cancho-os runs on a Raspberry Pi 4 and a Raspberry Pi 5.",
+      "text": "The same kernel image boots both, with Ethernet, Wi-Fi, SSH, the SD card and a monitor, and no Linux or C under it. On the Pi 4 a model that obeys a hostile note is refused everything it was not lent, and one agent can approve a tool another one brings.",
       "evidence": [
         [
           "where it stands",
-          "https://github.com/alpibrusl/cancho/blob/main/docs/status.md"
-        ],
-        [
-          "the seed",
-          "https://github.com/alpibrusl/cancho/blob/main/docs/seed.md"
-        ],
-        [
-          "the gate",
-          "https://github.com/alpibrusl/cancho/blob/main/docs/gate.md"
-        ]
-      ]
-    },
-    {
-      "title": "Bare metal is a target.",
-      "text": "`--target aarch64-none-elf` writes an object with no libc in it, and hardware is two capabilities: `Mmio`, bounded to exactly the registers a driver uses, and `Cpu`, the processor’s own registers by name. On `main`; not in release 0.1.1.",
-      "evidence": [
-        [
-          "freestanding",
-          "https://github.com/alpibrusl/cancho/blob/main/docs/freestanding.md"
-        ],
-        [
-          "Mmio",
-          "https://github.com/alpibrusl/cancho/blob/main/docs/mmio.md"
-        ],
-        [
-          "Cpu",
-          "https://github.com/alpibrusl/cancho/blob/main/docs/cpu.md"
-        ]
-      ]
-    },
-    {
-      "title": "cancho-os: an operating system with no Linux and no C.",
-      "text": "A kernel written in cancho booted a real Raspberry Pi 4 from its own SD card, joined a network through its own Ethernet driver and gave its shell over SSH; a new kernel is sent to it over SSH and it restarts into it. That is one board, one card and one day of sessions; the rest is measured in QEMU on every change. What is not cancho is one page of boot assembly and the board’s firmware.",
-      "evidence": [
-        [
-          "cancho-os",
           "https://github.com/alpibrusl/cancho-os#readme"
         ],
         [
-          "what the kernel can touch",
-          "https://github.com/alpibrusl/cancho-os/blob/main/docs/authority.txt"
+          "the hostile note",
+          "https://github.com/alpibrusl/cancho-os/blob/main/docs/demo-injection.md"
+        ],
+        [
+          "lending",
+          "https://github.com/alpibrusl/cancho-os/blob/main/docs/lending.md"
         ]
       ]
     },
     {
-      "title": "cancho-gpu: a 27B model, pictures, video and speech on a Metal GPU.",
-      "text": "Its kernels run Qwen3.8-27B with the reference’s tokens at 27.9 tokens a second, 43.6 with the model’s own draft head; Ollama does 45.5 in the same benchmark run, so it is still the faster. It edits a photograph end to end in 92 s (torch: 54 s, the same edit), makes 17 frames of 640 x 352 video in 44 s, and transcribes speech to the reference’s words. All of it on Apple silicon; nothing has run on NVIDIA hardware.",
+      "title": "The compiler has a backend of its own.",
+      "text": "`--backend native` builds programs for Linux on x86-64 and aarch64 without LLVM. The compiler builds itself with it, and cancho-os builds its kernel with it, with no clang and no linker.",
+      "evidence": [
+        [
+          "native backend",
+          "https://github.com/alpibrusl/cancho/blob/main/docs/native-backend.md"
+        ],
+        [
+          "the CI run",
+          "https://github.com/alpibrusl/cancho/actions/runs/49019288178"
+        ]
+      ]
+    },
+    {
+      "title": "cancho-db: a database you can let agents write to.",
+      "text": "It speaks PostgreSQL’s protocol with its own storage and SQL engine. An agent logs in with a capability token, works on a branch, and every commit is signed and chained; three independent verifiers can check the log.",
+      "evidence": [
+        [
+          "cancho-db",
+          "https://github.com/alpibrusl/cancho-db#readme"
+        ],
+        [
+          "watch it",
+          "https://alpibrusl.github.io/cancho-db/#story"
+        ]
+      ]
+    },
+    {
+      "title": "cancho-gpu: a 27B model, fine-tuning and pictures on a Mac.",
+      "text": "Its kernels run Qwen3.8-27B at 43.6 tokens a second with the model’s own draft head, beside Ollama’s 45.5 in the same run, fine-tune models with LoRA to the gradients of torch, and edit a photograph end to end in 92 seconds.",
       "evidence": [
         [
           "benchmark",
@@ -663,18 +744,14 @@
         [
           "images and video",
           "https://github.com/alpibrusl/cancho-gpu/blob/main/docs/diffusion.md"
-        ],
-        [
-          "audio",
-          "https://github.com/alpibrusl/cancho-gpu/blob/main/docs/audio.md"
         ]
       ]
     }
   ],
   "roadmap": [
     {
-      "title": "A backend of cancho’s own, without LLVM.",
-      "text": "Today the compiler writes LLVM text and clang makes the machine code. A backend written in cancho is being built, AArch64 first, so that a kernel can rebuild itself on its own board. Built: the design, a reader of the LLVM text the compiler writes, and the AArch64 encoder, held to clang’s assembler over 6,144 instructions. Not built: the code generator, objects and images (steps N3 to N15), and nothing calls the encoder yet. LLVM stays the default until a measured gap says otherwise.",
+      "title": "The compiler’s own backend, everywhere.",
+      "text": "The goal is from a cancho program to a file that runs with no clang, no LLVM and no system linker in the path, on every platform the compiler supports.",
       "evidence": [
         [
           "the design and its status",
@@ -687,42 +764,32 @@
       ]
     },
     {
-      "title": "cancho-os: the safety core as the only holder of the servo bus.",
-      "text": "The kernel reads two real SO-101 arms and judges a pose with cancho-robot’s safety check, and it cannot move a servo. Next is sending a motion, through the safety core or not at all.",
+      "title": "cancho-os: more machines, and the cloud.",
+      "text": "The same kernel on x86-64 PCs and on cloud servers, and robots that learn through the safety core.",
       "evidence": [
         [
           "cancho-os roadmap",
           "https://github.com/alpibrusl/cancho-os/blob/main/docs/ROADMAP.md"
-        ]
-      ]
-    },
-    {
-      "title": "cancho-os: separate programs, the Pi 5, a second target.",
-      "text": "Programs run inside the kernel today, on a system lent to them for a block. Not done: separate programs, signed grants and approval, USB, and the Pi 5, whose code is written from the board’s device tree and has never run. A PC with UEFI is the planned second target.",
-      "evidence": [
-        [
-          "cancho-os roadmap",
-          "https://github.com/alpibrusl/cancho-os/blob/main/docs/ROADMAP.md"
-        ]
-      ]
-    },
-    {
-      "title": "cancho-gpu: Kolibri 1.1 as a model server, in progress.",
-      "text": "Aleph Alpha’s Kolibri 1.1 (50 layers, a mixture of experts, 4-bit weights) runs on the Metal GPU with the reference’s greedy tokens, 27 to 30 ms a step, and a server answers cancho-code’s agent, tools included. Open: it does not stream, serves one request at a time, and a first prompt of 11,000 tokens takes two minutes. Speech and music come after recognition.",
-      "evidence": [
-        [
-          "Kolibri",
-          "https://github.com/alpibrusl/cancho-gpu/blob/main/docs/kolibri.md"
         ],
         [
-          "known gaps",
-          "https://github.com/alpibrusl/cancho-gpu#known-gaps"
+          "x86-64",
+          "https://github.com/alpibrusl/cancho-os/blob/main/docs/x86.md"
         ]
       ]
     },
     {
-      "title": "The language is pre-1.0, with no date for 1.0.",
-      "text": "It lands one measured slice at a time; the roadmap is the index of what landed and what is open.",
+      "title": "cancho-db: taking over a PostgreSQL database.",
+      "text": "A shadow run follows a live PostgreSQL beside it and compares the answers, so that a real application can move across with evidence.",
+      "evidence": [
+        [
+          "cancho-db",
+          "https://github.com/alpibrusl/cancho-db#readme"
+        ]
+      ]
+    },
+    {
+      "title": "The language, towards 1.0.",
+      "text": "One measured slice at a time; the roadmap is the index of what landed and what is next.",
       "evidence": [
         [
           "cancho roadmap",
@@ -730,5 +797,7 @@
         ]
       ]
     }
-  ]
+  ],
+  "release": "0.1.2",
+  "status": "cancho 0.1.2, pre-1.0. The compiler is written in cancho, builds from a committed seed with clang alone and reproduces itself byte for byte. It writes code for Linux (x86-64, aarch64) and macOS (Apple silicon), with LLVM by default and with a backend of its own (`--backend native`). cancho-os, an operating system written in cancho with no Linux and no C under it, runs on a Raspberry Pi 4 and a Raspberry Pi 5."
 }

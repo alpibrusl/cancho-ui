@@ -3,13 +3,13 @@
 // animation and the ecosystem map: islands, PR B2) and what was dropped or changed on purpose (docs/www-port/dropped.md) are listed, not hidden.
 // The text of the page is the page's; the lists the page's Python generator writes from data/ecosystem.json are `For`s over that file, written out at build.
 
-data Ecosystem { file: "data/ecosystem.json" sha256: "69804ff103804819e53a4abb3fcb9c3897e3e4db76a01a34d48b15578248a417"; }
+data Ecosystem { file: "data/ecosystem.json" sha256: "1cbe6f3ee14aaed95d887780df8cbbf6e14ec86329f741e24bd3a7c5b4864e8a"; }
 
 page {
-    title: "cancho: tools built for agents, not adapted from humans";
+    title: "cancho: see what a program can touch before you run it";
     lang: "en";
-    description: "cancho is a programming language and toolchain for software built by AI agents and checked by machines. Programs declare what they can do, dependencies have stable identities, and the compiler returns structured evidence other tools can read and check. Pre-1.0.";
-    share_description: "Trust without comprehension: a language where what code may do is in its type, and the ecosystem built with it.";
+    description: "cancho is a systems programming language whose compiler says what each program can reach: files, network, other programs. Built for code written by AI agents, with an operating system, a database and tools written in it.";
+    share_description: "A language whose compiler says what code may do, and the operating system, database and tools built with it.";
     canonical: "https://cancho.dev/";
     image: "og.png" alt: "cancho: Tools built for agents. Trust without comprehension.";
     icon: "logo-mark.png";
@@ -109,11 +109,11 @@ data AuthorityData { file: "data/authority.json" sha256: "829ee6c67254b38b74431b
 island Places {
     sealed: false;
     script: "islands/rocks.js" sha256: "ab5fffd81da37de020b59a17a03eb779d9cf0b4f35fca167d7b9fedd7fa8c008";
-    script: "islands/map.js" sha256: "f96289e9d0390efcff4d09b618487d128a60280585d58202bff98a3672a72f7a";
+    script: "islands/map.js" sha256: "479753f00af4ff4ccfb11bdf47220d316199e3bb9a29df53966e613067d55a1c";
     style: "islands/map.css" sha256: "1873ecbd5f3935c15bf7c4b8e75d0b65a4c397fed1e6ce83c674e0dc05f3f119";
     label: "Map of the cancho ecosystem: each repository is a rock; choose one for its details";
     width: 1300;
-    height: 810;
+    height: 910;
     props { places: String; selected: String; kind: String; only_built: Bool; }
     events { Selected: String; }
 }
@@ -201,7 +201,7 @@ component Home {
                     Link { to: "#trust" "Trust" }
                     Link { to: "#verifies" "Evidence" }
                     Link { to: "#ecosystem" "Ecosystem" }
-                    Link { to: "#demo" "Demo" }
+                    Link { to: "https://cancho.dev/videos/" "Videos" }
                     Link { to: "#agents" "Agents" }
                     Link { to: "https://alpibru.com/manifesto" "Manifesto" }
                     Link { to: "https://alpibrusl.github.io/cancho/" "Docs" }
@@ -217,7 +217,7 @@ component Home {
                             Link { to: "#verifies" "Evidence" }
                             Link { to: "#ecosystem" "Ecosystem" }
                             Link { to: "#news" "Roadmap" }
-                            Link { to: "#demo" "Demo" }
+                            Link { to: "https://cancho.dev/videos/" "Videos" }
                             Link { to: "#agents" "Agents" }
                             Link { to: "https://alpibru.com/manifesto" "Manifesto" }
                             Link { to: "https://alpibrusl.github.io/cancho/" "Docs" }
@@ -240,11 +240,11 @@ component Home {
                             Text { style: "eyebrow" "Trust without comprehension" }
                             Link { to: "#status" appearance: "pill" "Pre-1.0 · alpha products are built with it" }
                             Heading { level: 1 "Tools built for agents." Break { } Em { "Not adapted from humans." } }
-                            Rich { style: "lead" Strong { "cancho" } " is a programming language and toolchain for software built by AI agents and checked by machines. Programs declare what they can do, dependencies have stable identities, and the compiler returns structured evidence that other tools can read and check." }
+                            Rich { style: "lead" Strong { "cancho" } " is a programming language that shows what a program can touch before you run it: files, the network, other programs. It is built for software that AI agents write and machines check, and there is an operating system, a database and a set of tools written in it." }
                             Rich { "The bet: you should not have to read what an agent wrote to trust it." }
                             Row {
                                 Link { to: "#try" appearance: "primary" "Try it on a real task →" }
-                                Link { to: "#demo" appearance: "secondary" "Watch the demo" }
+                                Link { to: "https://cancho.dev/videos/" appearance: "secondary" "Watch the videos" }
                                 Link { to: "https://alpibru.com/manifesto" appearance: "quiet" "Read the manifesto" }
                             }
                             List { Item { "No ambient authority" } Item { "Content-addressed" } Item { "Diagnostics as data" } }
@@ -286,7 +286,7 @@ component Home {
                     id: "try"
                     Text { style: "eyebrow" "Try it" }
                     Heading { level: 2 "Three ways in, from sixty seconds to a real task." }
-                    Text { style: "lead" "Every command here was run before it went on this page. cancho is pre-1.0, running it needs clang, and what is not claimed is written down below." }
+                    Text { style: "lead" "Every command here was run before it went on this page. You need clang 15 or newer, on Linux or macOS." }
                     Reveal {
                         Article {
                             card: true
@@ -343,7 +343,7 @@ component Home {
                                     Rich { "The first line prints the page an agent should read; the rest is its loop: check (a rule tag, not a sentence), see what the program can reach, run the tests. Or paste " Link { to: "https://github.com/alpibrusl/cancho-code/blob/main/docs/agent-prompt.md" "cancho-code’s agent prompt" } " into Claude Code or Codex: it installs everything and proves the install with a test that needs no key." }
                                     Row {
                                         Link { to: "https://github.com/alpibrusl/cancho-code" appearance: "secondary" "cancho-code" }
-                                        Link { to: "https://alpibrusl.github.io/cancho-tools/" appearance: "secondary" "The ten tools" }
+                                        Link { to: "https://alpibrusl.github.io/cancho-tools/" appearance: "secondary" "The twelve tools" }
                                     }
                                 }
                                 Column {
@@ -354,7 +354,6 @@ component Home {
                             }
                         }
                     }
-                    Rich { style: "note" "Not claimed: that agents do better with cancho-tools than with the usual tools. That needs an agent-in-the-loop evaluation that has not been run (" Link { to: "https://github.com/alpibrusl/cancho/issues/228" "cancho#228" } "). cancho-code reports its own measured results, with their conditions, in its README." }
                 }
                 Column { max_width: 10 Cairn { seed: 1 } }
                 Section {
@@ -405,7 +404,7 @@ component Home {
                             Rich { Strong { "Agents" } " generate, verify, compose and test." }
                         }
                     }
-                    Rich { style: "note" "Every link is a real command or repository, with the limits its README states: " Code { "cancho-forge" } " is Milestone 1’s core only, and " Code { "cancho-code" } " reports its own measured results with their conditions." }
+                    Rich { style: "note" "Every link is a real command or repository; " Code { "cancho-code" } " reports its own measured results with their conditions." }
                     Heading { level: 3 "The shape of the tool" }
                     Reveal {
                         Table {
@@ -430,9 +429,9 @@ component Home {
                 Column { max_width: 10 Cairn { seed: 2 } }
                 Section {
                     id: "verifies"
-                    Text { style: "eyebrow" "Evidence, with its limits" }
+                    Text { style: "eyebrow" "Evidence" }
                     Heading { level: 2 "What cancho verifies today." }
-                    Text { style: "lead" "Three lists, kept apart: what the compiler refuses, what tests exercise, and what is still being established. Every line links the document, fixture or issue behind it." }
+                    Text { style: "lead" "Three lists, kept apart: what the compiler refuses, what tests exercise, and what to know before you rely on it. Every line links the document, fixture or issue behind it." }
                     Reveal {
                         Grid {
                             min: 19
@@ -453,7 +452,7 @@ component Home {
                                 }
                             }
                             Column {
-                                Heading { level: 3 "Still being established" }
+                                Heading { level: 3 "Before you rely on it" }
                                 List {
                                     For { over: data.items(Ecosystem, "verifies.open") as: c
                                         Item { Rich { "{json.get(c, \"claim\", \"\")} " For { over: json.items(c, "evidence") as: ev Link { to: json.get(ev, "1", "") "{json.get(ev, \"0\", \"\")}" } " " } } }
@@ -522,7 +521,7 @@ component Home {
                     id: "ecosystem"
                     Text { style: "eyebrow" "The ecosystem" }
                     Heading { level: 2 "Tools for the agentic world, one repository each." }
-                    Rich { style: "lead" "Every public " Code { "alpibrusl/cancho-*" } " repository, from the language to the tools an agent calls. A filled rock is code that exists; a dashed outline is a design not yet set in place. Click a rock for its repository and its page." }
+                    Rich { style: "lead" "Every public " Code { "alpibrusl/cancho-*" } " repository, from the language to the tools an agent calls. Click a rock for its repository and its page." }
                     Heading { level: 3 "Start with a path" }
                     Reveal {
                         Grid {
@@ -577,7 +576,6 @@ component Home {
                             Button { label: "Trail: Ship an API: declare, generate a client, use it, change it, package it" on: Selected("trail:ship-an-api") pressed: selected == "trail:ship-an-api" }
                     }
                     Row {
-                        Button { label: "Only what exists" on: Only pressed: only }
                     }
                     Grid {
                         min: 20
@@ -691,8 +689,8 @@ component Home {
                             }
                         }
                     }
-                    Rich { style: "note" "{len(filter(data.items(Ecosystem, \"projects\"), q => json.get(q, \"stage\", \"\") != \"design\"))} built, {len(filter(data.items(Ecosystem, \"projects\"), q => json.get(q, \"stage\", \"\") == \"design\"))} still on paper" }
-                    Rich { style: "note" "Drawn like a walkers’ map of La Pedriza. Position is a layout, not a measurement: size, distance and footpaths mean nothing; only the outline (solid or dotted) and the blue “rests on” arrows do. Private repositories are not shown." }
+                    Rich { style: "note" "{len(data.items(Ecosystem, \"projects\"))} public repositories" }
+                    Rich { style: "note" "Drawn like a walkers’ map of La Pedriza. Position is a layout, not a measurement: size, distance and footpaths mean nothing; only the blue “rests on” arrows do. Private repositories are not shown." }
                     Details {
                         id: "map-fallback"
                         summary: "The same map as a list"
@@ -714,7 +712,7 @@ component Home {
                     id: "proof"
                     Text { style: "eyebrow" "Proof, not promises" }
                     Heading { level: 2 "The compiler is written in cancho." }
-                    Text { style: "lead" "The compiler is about eighty thousand lines of cancho and no Rust, built from a committed seed of LLVM IR with clang alone; the one it builds reproduces itself byte for byte. One square is one test." }
+                    Text { style: "lead" "The compiler is written in cancho and built from a committed seed with clang alone; the one it builds reproduces itself byte for byte. One square is one test." }
                     Reveal {
                         Grid {
                             min: 19
@@ -750,14 +748,14 @@ component Home {
                             }
                         }
                     }
-                    Rich { style: "note" "Measured {json.get(data.value(Ecosystem, \"measured\"), \"date\", \"\")}, {json.get(data.value(Ecosystem, \"measured\"), \"platform\", \"\")}. The first two figures are what the repository’s gate says and move as the work does. " Link { to: "https://alpibrusl.github.io/cancho/gate.html" "The gate" } " has the record." }
+                    Rich { style: "note" "Measured {json.get(data.value(Ecosystem, \"measured\"), \"date\", \"\")}, {json.get(data.value(Ecosystem, \"measured\"), \"platform\", \"\")}. " Link { to: "https://github.com/alpibrusl/cancho/actions/runs/49019288178" "The CI run" } " has the record." }
                 }
                 Column { max_width: 10 Cairn { seed: 6 } }
                 Section {
                     id: "news"
                     Text { style: "eyebrow" "New, and next" }
                     Heading { level: 2 "What changed, and where it is going." }
-                    Text { style: "lead" "The compiler is written in cancho with no Rust left, an operating system written in it has booted a real board, and the next step is a backend that does not need LLVM. Each line says what was built and what was not." }
+                    Text { style: "lead" "An operating system on two Raspberry Pi boards, a compiler with a backend of its own, a database for agents, and a 27B model on a Mac." }
                     Reveal {
                         Grid {
                             min: 19
@@ -779,7 +777,7 @@ component Home {
                             }
                         }
                     }
-                    Rich { style: "note" "As of {data.value(Ecosystem, \"as_of\")}. “Built” here means built and checked as the linked document says; “next” is a direction, not a date." }
+                    Rich { style: "note" "As of {data.value(Ecosystem, \"as_of\")}. “Next” is a direction, not a date." }
                 }
                 Column { max_width: 10 Cairn { seed: 10 } }
                 Section {
@@ -792,7 +790,7 @@ component Home {
                         Figure {
                             Heading { level: 3 "cancho: a leak, a rule, a fix" }
                             Media { label: "cancho: a leak, a rule, a fix" kind: "video" src: ["demo/demo.mp4", "demo/demo.webm"] poster: "demo/poster.png" ratio: "16:9" caption: "cap1" transcript: "demo-text" }
-                            Caption { id: "cap1" "1 minute. The last step builds the same program with the compiler written in cancho, which is not yet the default. " Link { to: "demo/demo.cast" "As text (asciicast)" } ", and " Link { to: "https://github.com/alpibrusl/cancho-www/blob/main/scripts/record_demo.sh" "the script that makes it" } "." }
+                            Caption { id: "cap1" "1 minute. The last step builds the same program with the compiler written in cancho. " Link { to: "demo/demo.cast" "As text (asciicast)" } ", and " Link { to: "https://github.com/alpibrusl/cancho-www/blob/main/scripts/record_demo.sh" "the script that makes it" } "." }
                         }
                         Figure {
                             Heading { level: 3 "cancho-ui: a component declares what it may do" }
@@ -853,7 +851,7 @@ component Home {
                             Link { card: true to: "#try" Strong { "New user" } Break { } "Run the compiler on a first program" }
                             Link { card: true to: "https://alpibrusl.github.io/cancho/" Strong { "Systems engineer" } Break { } "Read the docs and the source" }
                             Link { card: true to: "https://github.com/alpibrusl/cancho/blob/main/CONTRIBUTING.md" Strong { "Contributor" } Break { } "Read how the compiler is worked on" }
-                            Link { card: true to: "#verifies" Strong { "Evaluating it" } Break { } "What is verified, and what is not" }
+                            Link { card: true to: "#verifies" Strong { "Evaluating it" } Break { } "What is verified, and the evidence" }
                             Link { card: true to: "agents.md" Strong { "An AI agent" } Break { } "Fetch " Code { "agents.md" } }
                         }
                     }
@@ -863,9 +861,9 @@ component Home {
                     Heading { level: 2 "Status: pre-1.0" }
                     List {
                         Item { "Alpha and early products are built with it (see the map), each with an authority report the compiler derives. Alpha means it runs and may change." }
-                        Item { "The compiler is written in cancho, with no Rust; release 0.1.1. It writes code with LLVM, for Linux and macOS. A backend of its own is started and generates no code yet." }
+                        Item { "The compiler is written in cancho; release 0.1.2. It writes code for Linux and macOS, with LLVM or with its own backend." }
                         Item { "Dependencies resolve end to end, and a real TLS handshake compiles and runs." }
-                        Item { "There is no manifest-level version string: a hash is what you depend on." }
+                        Item { "Depend on a hash: what you pinned does not change under you." }
                         Item { "Claims that turn out wrong are corrected in place in the docs, not quietly edited." }
                     }
                 }

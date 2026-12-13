@@ -11,9 +11,13 @@
     'cancho-forge': [405, 255, 'w'], 'cancho-cache': [560, 335, 's'], 'cancho-hooks': [705, 255, 'n'], 'cancho-gateway': [855, 335, 's'], 'cancho-mqtt': [995, 255, 'n'], 'cancho-dns': [1120, 335, 's'], 'cancho-oci': [1215, 245, 'n'],
     'cancho-schema': [560, 485, 's'], 'cancho-web': [745, 550, 's'], 'cancho-pg': [905, 485, 'n'], 'cancho-log': [1050, 550, 's'], 'cancho-stats': [1170, 465, 'n'], 'cancho-ml': [1200, 600, 's'], 'cancho-mqtt-client': [415, 615, 'w'],
     'cancho-tools': [535, 775, 'w'], 'cancho-table': [690, 775, 's'], 'cancho-client-gen': [855, 775, 's'], 'cancho-code': [610, 865, 's'], 'cancho-fetch': [775, 865, 's'],
-    'cancho-robot': [1030, 775, 'n'], 'cancho-gpu': [1170, 775, 'n'], 'cancho-hdl': [1100, 865, 's'], 'cancho-os': [950, 865, 's']
+    'cancho-robot': [1030, 775, 'n'], 'cancho-gpu': [1170, 775, 'n'], 'cancho-hdl': [1100, 865, 's'], 'cancho-os': [950, 865, 's'],
+    'cancho-db': [575, 225, 'n'], 'cancho-chain': [850, 215, 'n'],
+    'cancho-ssh': [560, 665, 's'], 'cancho-agent': [690, 665, 's'], 'cancho-token': [820, 665, 's'], 'cancho-money': [950, 665, 's'], 'cancho-tz': [1075, 648, 's'],
+    'cancho-plot': [520, 965, 's'], 'cancho-opt': [650, 965, 's'], 'cancho-solve': [780, 965, 's'], 'cancho-flow': [910, 965, 's'],
+    'cancho-rl': [1225, 890, 's'], 'cancho-quantum': [1090, 965, 's']
   };
-  var REGIONS = [['La Pedriza', 120, 205], ['Services', 420, 150], ['Libraries', 640, 392], ['Tools', 345, 872], ['Edge', 1190, 888]];
+  var REGIONS = [['La Pedriza', 120, 205], ['Services', 380, 150], ['Libraries', 640, 392], ['Tools', 345, 872], ['Edge', 1205, 990]];
   var PARKING = [112, 652];
   var ROAD = 'M20,130 C50,300 15,470 52,600 C92,705 230,800 420,892';
   var RIVER = 'M96,110 C130,260 90,420 125,560 C160,690 300,790 470,860 C560,895 600,900 700,905';
@@ -67,7 +71,7 @@
 
   var svg, pos, rocks = [], restLines = [];
   function draw(data) {
-    svg = el('svg', { class: 'cmap', viewBox: '0 100 1300 810', width: '100%', focusable: 'false' }, cancho.host);
+    svg = el('svg', { class: 'cmap', viewBox: '0 100 1300 910', width: '100%', focusable: 'false' }, cancho.host);
     var defs = el('defs', {}, svg);
     var gg = el('linearGradient', { id: 'gran', x1: 0, y1: 0, x2: 0.8, y2: 1 }, defs);
     [[0, 'var(--gr1)'], [0.55, 'var(--gr2)'], [1, 'var(--gr3)']].forEach(function (s) { el('stop', { offset: s[0], style: 'stop-color:' + s[1] }, gg); });
@@ -80,8 +84,8 @@
     el('feColorMatrix', { in: 'n', type: 'matrix', values: '0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.12  0 0 0 0.09 0' }, grain);
 
     // paper, with a little grain, and the forest as soft green patches
-    el('rect', { x: 0, y: 100, width: 1300, height: 810, class: 'paper' }, svg);
-    el('rect', { x: 0, y: 100, width: 1300, height: 810, filter: 'url(#paper)', class: 'grain' }, svg);
+    el('rect', { x: 0, y: 100, width: 1300, height: 910, class: 'paper' }, svg);
+    el('rect', { x: 0, y: 100, width: 1300, height: 910, filter: 'url(#paper)', class: 'grain' }, svg);
     var fg = el('g', { filter: 'url(#soft)', class: 'forest' }, svg);
     FOREST.forEach(function (f) { el('ellipse', { cx: f[0], cy: f[1], rx: f[2], ry: f[3] }, fg); });
 
@@ -169,7 +173,6 @@
     var lg = document.createElement('div');
     lg.className = 'cmap-legend';
     lg.innerHTML = '<span><svg viewBox="0 0 30 18" aria-hidden="true"><path class="lg-fill" d="M4,15 Q1,6 10,4 Q22,2 25,11 Q26,15 21,15Z"/></svg>exists</span>' +
-      '<span><svg viewBox="0 0 30 18" aria-hidden="true"><path class="lg-line" d="M4,15 Q1,6 10,4 Q22,2 25,11 Q26,15 21,15Z" stroke-dasharray="2 3" opacity=".8"/></svg>design, not built</span>' +
       '<span><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M2,14 Q14,-2 25,12" fill="none" stroke="var(--cui-accent)" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M28,13 L22,9.5 L22.5,15z" fill="var(--cui-accent)"/></svg>rests on</span>' +
       '<span><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M2,9 Q10,2 16,10 T28,8" fill="none" stroke="var(--map-trail)" stroke-width="1.6" stroke-dasharray="5 4"/></svg>footpath (layout only)</span>';
     cancho.host.appendChild(lg);
