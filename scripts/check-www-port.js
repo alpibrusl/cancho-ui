@@ -3,7 +3,7 @@
 // It needs nothing outside this repository (the comparison with the real page is scripts/parity-www.js):
 //   A. what the files are: every font is the file its SHA-256 says and has its licence text beside it, every file of the site is tracked (none ignored),
 //      no file is a symbolic link;
-//   B. with JavaScript off the page has its lists, its 18 + 10 + 25 items from the data file, its links to files (each answers 200 with the bytes of its file);
+//   B. with JavaScript off the page has its lists, its claims, path entries and projects from the data file, its links to files (each answers 200 with the bytes of its file);
 //   C. outline and anchors: one h1, no level skipped, one main, every #id linked exists, the skip link is the first thing a keyboard reaches;
 //   D. with JavaScript on: the three fonts are the ones drawn, the pane for agents shows agents.md and then llms.txt (read from this site), the menu opens,
 //      the copy button copies; no request to another origin, no console error, layout shift 0;
@@ -89,7 +89,8 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e
     const eco = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'ecosystem.json'), 'utf8'));
     const want = ['compiler', 'tests', 'open'].map((k) => eco.verifies[k].map((c) => `${c.claim.replace(/`/g, '')} ${c.evidence.map((e) => e[0]).join(' ')}`.replace(/\s+/g, ' ').trim()));
     check('B: each of the three columns of the evidence is the data file\'s list, claim and evidence in order', JSON.stringify(r.columns) === JSON.stringify(want), JSON.stringify(r.columns.map((c) => c.length)));
-    check('B: with no script, the 18 claims, the 10 path entries and the 25 projects are in the HTML', r.claims === 18 && r.paths === 10 && r.all === 25, JSON.stringify([r.claims, r.paths, r.all]));
+    const counts = [['compiler', 'tests', 'open'].reduce((a, k) => a + eco.verifies[k].length, 0), eco.paths.reduce((a, p) => a + p.entries.length, 0), eco.projects.length];
+    check('B: with no script, the claims, the path entries and the projects of the data file are in the HTML', r.claims === counts[0] && r.paths === counts[1] && r.all === counts[2], JSON.stringify([r.claims, r.paths, r.all, counts]));
     const ax = (await (await ctx.newCDPSession(page)).send('Accessibility.getFullAXTree')).nodes.filter((n) => !n.ignored);
     const roles = (name) => ax.filter((n) => n.role && n.role.value === name).length;
     check('B: with no script the comparison is a table in the accessibility tree: a region and a table (the page has 4 table elements with the 3 data tables of the waffles; the tree has the one), 3 column headers, 3 row headers', r.table === 4 && roles('table') === 1 && roles('columnheader') === 3 && roles('rowheader') === 3 && ax.some((n) => n.role.value === 'region' && n.name && n.name.value.startsWith('Human tools')), `${r.table} table, ${roles('table')} table role, ${roles('columnheader')} columnheader, ${roles('rowheader')} rowheader`);
@@ -128,7 +129,7 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e
     check('C: one h1, one main, one banner and one footer, no heading level skipped', r.h1 === 1 && r.main === 1 && r.banner === 1 && r.footer === 1 && !r.skipped, JSON.stringify(r));
     check('C: every #id the page links to is there', r.missing.length === 0, r.missing.join(' '));
     check('C: the first link is the skip link, to main', r.first === '#main', r.first);
-    check('C: the language and the title are the page\'s', r.lang === 'en' && r.title === 'cancho: tools built for agents, not adapted from humans', r.title);
+    check('C: the language and the title are the page\'s', r.lang === 'en' && r.title === 'cancho: see what a program can touch before you run it', r.title);
     await ctx.close();
   }
 
@@ -269,10 +270,10 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e
     const host = '[role=group][data-cui-island]';
     await page.evaluate((h) => { window.__host = document.querySelector(h); }, host);
     const m = await page.evaluate((h) => ({ role: document.querySelector(h).getAttribute('role'), label: document.querySelector(h).getAttribute('aria-label'), describedby: document.querySelector(h).getAttribute('aria-describedby'), rocks: [...document.querySelectorAll(h + ' .rock')].map((g) => [g.getAttribute('data-id'), g.getAttribute('role'), g.getAttribute('tabindex')]), rests: document.querySelectorAll(h + ' .rests').length, legend: document.querySelectorAll(h + ' .cmap-legend span').length, park: !!document.querySelector(h + ' a.park'), names: [...document.querySelectorAll(h + ' text.name')].map((t) => t.textContent) }), host);
-    check('G: the open island is a named group with its text alternative, and draws a rock for each of the 25 projects, each a button in the tab order', m.role === 'group' && m.label.startsWith('Map of the cancho ecosystem') && m.describedby === 'map-fallback' && m.rocks.length === eco.projects.length && m.rocks.every((r) => r[1] === 'button' && r[2] === '0'), `${m.rocks.length} rocks`);
+    check('G: the open island is a named group with its text alternative, and draws a rock for each project, each a button in the tab order', m.role === 'group' && m.label.startsWith('Map of the cancho ecosystem') && m.describedby === 'map-fallback' && m.rocks.length === eco.projects.length && m.rocks.every((r) => r[1] === 'button' && r[2] === '0'), `${m.rocks.length} rocks`);
     const look = await page.evaluate((h) => { const host = document.querySelector(h); const lg = host.querySelector('.cmap-legend'); const reg = host.querySelector('svg.cmap .region'); const hr = host.getBoundingClientRect(), lr = lg && lg.getBoundingClientRect(); return { legendInside: !!lr && lr.height > 10 && lr.bottom <= hr.bottom + 1 && lr.top >= hr.top, regionSize: reg && getComputedStyle(reg).fontSize, regionFamily: reg && getComputedStyle(reg).fontFamily }; }, host);
     check('G: the legend is inside the host and shown under the map (it was clipped by the aspect box), and the region names are drawn in the hand font at 40px (a generic rule had made them 12px mono)', look.legendInside && look.regionSize === '40px' && /Caveat|cursive|hand/i.test(look.regionFamily), JSON.stringify(look));
-    check('G: the four "rests on" arrows, the legend of four and the car park are drawn', m.rests === eco.projects.reduce((a, p) => a + (p.rests_on || []).length, 0) && m.legend === 4 && m.park, JSON.stringify([m.rests, m.legend, m.park]));
+    check('G: the "rests on" arrows, the legend of three and the car park are drawn', m.rests === eco.projects.reduce((a, p) => a + (p.rests_on || []).length, 0) && m.legend === 3 && m.park, JSON.stringify([m.rests, m.legend, m.park]));
     check('G: every project\'s name is on the map', eco.projects.every((p) => m.names.includes(p.name)), '');
     const detail = () => page.evaluate(() => { const d = document.getElementById('detail'); return { text: d.innerText, h: [...d.querySelectorAll('h3')].map((h) => h.textContent) }; });
     let d = await detail();
@@ -290,14 +291,9 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e
     const pressed = await page.evaluate(() => [...document.querySelectorAll('#ecosystem [role=group] button')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('aria-label')));
     check('G: a filter dims what it leaves out, takes it out of the tab order, and says which is pressed', dim === eco.projects.length - services && pressed.includes('Services') && !pressed.includes('All'), JSON.stringify([dim, pressed]));
     await page.click('#ecosystem button[aria-label="All"]');
-    await page.click('#ecosystem button[aria-label="Only what exists"]');
     await sleep(300);
-    const dim2 = await page.evaluate((h) => document.querySelectorAll(h + ' .rock.dim').length, host);
-    const onlyPressed = await page.getAttribute('#ecosystem button[aria-label="Only what exists"]', 'aria-pressed');
-    check('G: "Only what exists" dims the designs, and says it is pressed', dim2 === eco.projects.filter((p) => p.stage === 'design').length && onlyPressed === 'true', `${dim2} ${onlyPressed}`);
     const listItems = await page.evaluate(() => [...document.querySelectorAll('#map-fallback li')].map((li) => li.textContent));
     check('G: the list that is the map\'s text alternative has a line for each project with its stage and summary', listItems.length === eco.projects.length && eco.projects.every((p, i) => listItems[i].includes(`(${p.stage}): ${p.summary}`)), `${listItems.length} lines`);
-    await page.click('#ecosystem button[aria-label="Only what exists"]');
     const trail = Object.keys(demos).find((k) => k.startsWith('trail:'));
     await page.click(`#ecosystem button[aria-label^="Trail: "] >> nth=0`);
     await sleep(300);
@@ -315,7 +311,7 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e
     const same = await page.evaluate(() => window.__host === document.querySelector('[role=group][data-cui-island]') && window.__host.isConnected);
     check('G: the island\'s element is the same one after all of that (its drawing was not built again)', same === true, String(same));
     const count = await page.evaluate(() => document.querySelector('#ecosystem p[data-style="note"]').textContent);
-    check('G: the count is the data\'s: 21 built, 3 still on paper', count === `${eco.projects.filter((p) => p.stage !== 'design').length} built, ${eco.projects.filter((p) => p.stage === 'design').length} still on paper`, count);
+    check('G: the count is the data\'s', count === `${eco.projects.length} public repositories`, count);
     check('G: no console error', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
