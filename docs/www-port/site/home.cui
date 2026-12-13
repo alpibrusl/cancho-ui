@@ -3,7 +3,7 @@
 // animation and the ecosystem map: islands, PR B2) and what was dropped or changed on purpose (docs/www-port/dropped.md) are listed, not hidden.
 // The text of the page is the page's; the lists the page's Python generator writes from data/ecosystem.json are `For`s over that file, written out at build.
 
-data Ecosystem { file: "data/ecosystem.json" sha256: "1cbe6f3ee14aaed95d887780df8cbbf6e14ec86329f741e24bd3a7c5b4864e8a"; }
+data Ecosystem { file: "data/ecosystem.json" sha256: "67cb567f06ac620390329fef4a12c47bfa2b5a2fe2e3267d1e085dc890dd6cf7"; }
 
 page {
     title: "cancho: see what a program can touch before you run it";
