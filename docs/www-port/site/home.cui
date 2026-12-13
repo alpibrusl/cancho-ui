@@ -347,7 +347,7 @@ component Home {
                                     }
                                 }
                                 Column {
-                                    Code { copy: true "cancho agent-guidelines > AGENTS.md\ncancho check src/*.cho --std --output json\ncancho authority src/*.cho --std\ncancho test tests/*.cho --std" }
+                                    Code { copy: true "cancho agent-guidelines > AGENTS.md\ncancho check src/*.cho --std --output json\ncancho authority src/*.cho --std\ncancho test tests/*.cho --std --backend native" }
                                     Rich { "What an agent sees when two of them collide, from " Link { to: "https://alpibrusl.github.io/cancho-tools/" "cancho-tools" } ":" }
                                     Code { "\{\"rule\":\"precondition.hash-mismatch\",\"hint\":\"re-read the file, then decide\", ...}" }
                                 }
