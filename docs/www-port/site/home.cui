@@ -3,7 +3,7 @@
 // animation and the ecosystem map: islands, PR B2) and what was dropped or changed on purpose (docs/www-port/dropped.md) are listed, not hidden.
 // The text of the page is the page's; the lists the page's Python generator writes from data/ecosystem.json are `For`s over that file, written out at build.
 
-data Ecosystem { file: "data/ecosystem.json" sha256: "67cb567f06ac620390329fef4a12c47bfa2b5a2fe2e3267d1e085dc890dd6cf7"; }
+data Ecosystem { file: "data/ecosystem.json" sha256: "d6c5d1a06f138a66052ccad2b7acebd524ffdee0ad9158622cb2c6ce9592a184"; }
 
 page {
     title: "cancho: see what a program can touch before you run it";
@@ -712,7 +712,7 @@ component Home {
                     id: "proof"
                     Text { style: "eyebrow" "Proof, not promises" }
                     Heading { level: 2 "The compiler is written in cancho, and writes the machine code itself." }
-                    Text { style: "lead" "On Linux, x86-64 and aarch64, it goes from source to a file that runs with no clang, no LLVM and no linker, and it builds itself that way, byte for byte the same. It can also use LLVM, when the fastest program matters more than the fastest build. One square is one test." }
+                    Text { style: "lead" "On Linux, x86-64 and aarch64, it goes from source to a file that runs with no clang, no LLVM and no linker, and it builds itself that way, byte for byte the same. Both backends are supported: its own for a simple install and quick builds, LLVM for the fastest programs today. We are working on making the native ones faster. One square is one test." }
                     Reveal {
                         Grid {
                             min: 19

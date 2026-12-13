@@ -2,7 +2,7 @@
 
 > See what a program can touch before you run it. cancho is a systems programming language whose compiler says what code may do, and the tools built with it, for software written by AI agents and checked by machines.
 
-Status, 2026-12-13: cancho 0.1.2, pre-1.0. The compiler is written in cancho, builds from a committed seed with clang alone and reproduces itself byte for byte. It writes programs for Linux (x86-64, aarch64) and macOS (Apple silicon). With `--backend native` it writes the machine code itself, and on Linux needs no clang, no LLVM and no linker; the default is LLVM, through clang, which makes the faster programs. cancho-os, an operating system written in cancho with no Linux and no C under it, runs on a Raspberry Pi 4 and a Raspberry Pi 5.
+Status, 2026-12-13: cancho 0.1.2, pre-1.0. The compiler is written in cancho, builds from a committed seed with clang alone and reproduces itself byte for byte. It writes programs for Linux (x86-64, aarch64) and macOS (Apple silicon). With `--backend native` it writes the machine code itself, and on Linux needs no clang, no LLVM and no linker; LLVM, through clang, is the default and makes the faster programs today. Both are supported, and we are working on the speed of native programs. cancho-os, an operating system written in cancho with no Linux and no C under it, runs on a Raspberry Pi 4 and a Raspberry Pi 5.
 
 ## The idea
 
@@ -22,7 +22,7 @@ Status, 2026-12-13: cancho 0.1.2, pre-1.0. The compiler is written in cancho, bu
 
 ## What is next
 
-- **The compiler’s own backend, everywhere.** On Linux it already goes from a cancho program to a file that runs with no clang, no LLVM and no system linker. The goal is the same on every platform the compiler supports, and faster programs. ([the design and its status](https://github.com/alpibrusl/cancho/blob/main/docs/native-backend.md), [cancho#840](https://github.com/alpibrusl/cancho/issues/840))
+- **The compiler’s own backend, everywhere.** On Linux it already goes from a cancho program to a file that runs with no clang, no LLVM and no system linker. The goal is the same on every platform the compiler supports. Both backends are supported, and we are working on making native programs faster. ([the design and its status](https://github.com/alpibrusl/cancho/blob/main/docs/native-backend.md), [cancho#840](https://github.com/alpibrusl/cancho/issues/840))
 - **cancho-os: more machines, and the cloud.** The same kernel on x86-64 PCs and on cloud servers, and robots that learn through the safety core. ([cancho-os roadmap](https://github.com/alpibrusl/cancho-os/blob/main/docs/ROADMAP.md), [x86-64](https://github.com/alpibrusl/cancho-os/blob/main/docs/x86.md))
 - **cancho-db: taking over a PostgreSQL database.** A shadow run follows a live PostgreSQL beside it and compares the answers, so that a real application can move across with evidence. ([cancho-db](https://github.com/alpibrusl/cancho-db#readme))
 - **The language, towards 1.0.** One measured slice at a time; the roadmap is the index of what landed and what is next. ([cancho roadmap](https://alpibrusl.github.io/cancho/ROADMAP.html))

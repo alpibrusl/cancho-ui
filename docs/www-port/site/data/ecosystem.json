@@ -755,7 +755,7 @@
   "roadmap": [
     {
       "title": "The compiler’s own backend, everywhere.",
-      "text": "On Linux it already goes from a cancho program to a file that runs with no clang, no LLVM and no system linker. The goal is the same on every platform the compiler supports, and faster programs.",
+      "text": "On Linux it already goes from a cancho program to a file that runs with no clang, no LLVM and no system linker. The goal is the same on every platform the compiler supports. Both backends are supported, and we are working on making native programs faster.",
       "evidence": [
         [
           "the design and its status",
@@ -803,5 +803,5 @@
     }
   ],
   "release": "0.1.2",
-  "status": "cancho 0.1.2, pre-1.0. The compiler is written in cancho, builds from a committed seed with clang alone and reproduces itself byte for byte. It writes programs for Linux (x86-64, aarch64) and macOS (Apple silicon). With `--backend native` it writes the machine code itself, and on Linux needs no clang, no LLVM and no linker; the default is LLVM, through clang, which makes the faster programs. cancho-os, an operating system written in cancho with no Linux and no C under it, runs on a Raspberry Pi 4 and a Raspberry Pi 5."
+  "status": "cancho 0.1.2, pre-1.0. The compiler is written in cancho, builds from a committed seed with clang alone and reproduces itself byte for byte. It writes programs for Linux (x86-64, aarch64) and macOS (Apple silicon). With `--backend native` it writes the machine code itself, and on Linux needs no clang, no LLVM and no linker; LLVM, through clang, is the default and makes the faster programs today. Both are supported, and we are working on the speed of native programs. cancho-os, an operating system written in cancho with no Linux and no C under it, runs on a Raspberry Pi 4 and a Raspberry Pi 5."
 }
