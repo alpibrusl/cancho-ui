@@ -550,7 +550,7 @@
         ]
       },
       {
-        "claim": "The gate builds the compiler from the committed seed and requires it to reproduce itself byte for byte. On aarch64 Linux the compiler also builds itself with its own backend, with no LLVM and no linker, and that compiler passes the same fixtures.",
+        "claim": "The gate builds the compiler from the committed seed and requires it to reproduce itself byte for byte. On Linux, x86-64 and aarch64, the compiler also builds itself with its own backend, on a machine with every linker and C compiler taken off it.",
         "evidence": [
           [
             "the CI run",
@@ -706,12 +706,16 @@
       ]
     },
     {
-      "title": "The compiler has a backend of its own.",
-      "text": "`--backend native` builds programs for Linux on x86-64 and aarch64 without LLVM. The compiler builds itself with it, and cancho-os builds its kernel with it, with no clang and no linker.",
+      "title": "The compiler writes the whole program itself.",
+      "text": "With `--backend native` on Linux, x86-64 and aarch64, one file is the whole toolchain: no clang, no LLVM, no linker. The compiler builds itself with it, and cancho-os its kernel. It is quick, too: building the whole compiler takes 8 seconds with it and 22 with clang, on an Apple M4 Max.",
       "evidence": [
         [
           "native backend",
           "https://github.com/alpibrusl/cancho/blob/main/docs/native-backend.md"
+        ],
+        [
+          "the times",
+          "https://github.com/alpibrusl/cancho/blob/main/docs/native-gap.md"
         ],
         [
           "the CI run",
@@ -751,7 +755,7 @@
   "roadmap": [
     {
       "title": "The compiler’s own backend, everywhere.",
-      "text": "The goal is from a cancho program to a file that runs with no clang, no LLVM and no system linker in the path, on every platform the compiler supports.",
+      "text": "On Linux it already goes from a cancho program to a file that runs with no clang, no LLVM and no system linker. The goal is the same on every platform the compiler supports. Both backends are supported, and we are working on making native programs faster.",
       "evidence": [
         [
           "the design and its status",
@@ -799,5 +803,5 @@
     }
   ],
   "release": "0.1.2",
-  "status": "cancho 0.1.2, pre-1.0. The compiler is written in cancho, builds from a committed seed with clang alone and reproduces itself byte for byte. It writes code for Linux (x86-64, aarch64) and macOS (Apple silicon), with LLVM by default and with a backend of its own (`--backend native`). cancho-os, an operating system written in cancho with no Linux and no C under it, runs on a Raspberry Pi 4 and a Raspberry Pi 5."
+  "status": "cancho 0.1.2, pre-1.0. The compiler is written in cancho, builds from a committed seed with clang alone and reproduces itself byte for byte. It writes programs for Linux (x86-64, aarch64) and macOS (Apple silicon). With `--backend native` it writes the machine code itself, and on Linux needs no clang, no LLVM and no linker; LLVM, through clang, is the default and makes the faster programs today. Both are supported, and we are working on the speed of native programs. cancho-os, an operating system written in cancho with no Linux and no C under it, runs on a Raspberry Pi 4 and a Raspberry Pi 5."
 }

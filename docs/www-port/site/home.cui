@@ -3,7 +3,7 @@
 // animation and the ecosystem map: islands, PR B2) and what was dropped or changed on purpose (docs/www-port/dropped.md) are listed, not hidden.
 // The text of the page is the page's; the lists the page's Python generator writes from data/ecosystem.json are `For`s over that file, written out at build.
 
-data Ecosystem { file: "data/ecosystem.json" sha256: "1cbe6f3ee14aaed95d887780df8cbbf6e14ec86329f741e24bd3a7c5b4864e8a"; }
+data Ecosystem { file: "data/ecosystem.json" sha256: "d6c5d1a06f138a66052ccad2b7acebd524ffdee0ad9158622cb2c6ce9592a184"; }
 
 page {
     title: "cancho: see what a program can touch before you run it";
@@ -286,7 +286,7 @@ component Home {
                     id: "try"
                     Text { style: "eyebrow" "Try it" }
                     Heading { level: 2 "Three ways in, from sixty seconds to a real task." }
-                    Text { style: "lead" "Every command here was run before it went on this page. You need clang 15 or newer, on Linux or macOS." }
+                    Text { style: "lead" "Every command here was run before it went on this page. On Linux the compiler is all you install: it writes the program itself. On macOS it also needs clang 15 or newer, which comes with Apple’s command line tools." }
                     Reveal {
                         Article {
                             card: true
@@ -315,16 +315,16 @@ component Home {
                                 weights: [1, 1.75]
                                 align: "center"
                                 Column {
-                                    Text { style: "label" "5 minutes · clang" }
+                                    Text { style: "label" "5 minutes · one file to install" }
                                     Heading { level: 3 "Run the compiler" }
-                                    Rich { Code { "check" } " only checks; " Code { "run" } " builds and executes. The compiler is a single file, written in cancho; the gate is green on linux-x86_64 and darwin-aarch64. " Code { "authority" } " is the one to try on something you did not write." }
+                                    Rich { Code { "check" } " only checks; " Code { "run" } " builds and executes. The compiler is a single file, written in cancho. With " Code { "--backend native" } " it writes the machine code itself; on Linux there is no clang, no LLVM and no linker to install. " Code { "authority" } " is the one to try on something you did not write." }
                                     Row {
                                         Link { to: "https://github.com/alpibrusl/cancho#install" appearance: "secondary" "Install" }
                                         Link { to: "https://alpibrusl.github.io/cancho/" appearance: "secondary" "Docs" }
                                     }
                                 }
                                 Column {
-                                    Code { copy: true "curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh\ngit clone https://github.com/alpibrusl/cancho && cd cancho\ncancho run examples/hello.cho --std\ncancho authority examples/tally.cho --std" }
+                                    Code { copy: true "curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh\ngit clone https://github.com/alpibrusl/cancho && cd cancho\ncancho run examples/hello.cho --std --backend native\ncancho authority examples/tally.cho --std" }
                                     Code { "Hello, world!\nperforms\n    io_read\n    io_write\nnever touches\n    the filesystem\n    the network\n    the heap\n    the command line\n    foreign code\n(output shortened)" }
                                 }
                             }
@@ -347,7 +347,7 @@ component Home {
                                     }
                                 }
                                 Column {
-                                    Code { copy: true "cancho agent-guidelines > AGENTS.md\ncancho check src/*.cho --std --output json\ncancho authority src/*.cho --std\ncancho test tests/*.cho --std" }
+                                    Code { copy: true "cancho agent-guidelines > AGENTS.md\ncancho check src/*.cho --std --output json\ncancho authority src/*.cho --std\ncancho test tests/*.cho --std --backend native" }
                                     Rich { "What an agent sees when two of them collide, from " Link { to: "https://alpibrusl.github.io/cancho-tools/" "cancho-tools" } ":" }
                                     Code { "\{\"rule\":\"precondition.hash-mismatch\",\"hint\":\"re-read the file, then decide\", ...}" }
                                 }
@@ -711,8 +711,8 @@ component Home {
                 Section {
                     id: "proof"
                     Text { style: "eyebrow" "Proof, not promises" }
-                    Heading { level: 2 "The compiler is written in cancho." }
-                    Text { style: "lead" "The compiler is written in cancho and built from a committed seed with clang alone; the one it builds reproduces itself byte for byte. One square is one test." }
+                    Heading { level: 2 "The compiler is written in cancho, and writes the machine code itself." }
+                    Text { style: "lead" "On Linux, x86-64 and aarch64, it goes from source to a file that runs with no clang, no LLVM and no linker, and it builds itself that way, byte for byte the same. Both backends are supported: its own for a simple install and quick builds, LLVM for the fastest programs today. We are working on making the native ones faster. One square is one test." }
                     Reveal {
                         Grid {
                             min: 19
@@ -861,7 +861,7 @@ component Home {
                     Heading { level: 2 "Status: pre-1.0" }
                     List {
                         Item { "Alpha and early products are built with it (see the map), each with an authority report the compiler derives. Alpha means it runs and may change." }
-                        Item { "The compiler is written in cancho; release 0.1.2. It writes code for Linux and macOS, with LLVM or with its own backend." }
+                        Item { "The compiler is written in cancho; release 0.1.2. It writes programs for Linux and macOS with its own backend, or with LLVM." }
                         Item { "Dependencies resolve end to end, and a real TLS handshake compiles and runs." }
                         Item { "Depend on a hash: what you pinned does not change under you." }
                         Item { "Claims that turn out wrong are corrected in place in the docs, not quietly edited." }
