@@ -706,6 +706,27 @@ a.cui-link-pill { display: inline-flex; align-self: flex-start; align-items: cen
 a.cui-link-pill::before { content: ""; width: 0.5rem; height: 0.5rem; margin-inline-end: 0.5rem; border-radius: 50%; background: currentColor; }
 "#;
 
+/// The buttons of a page in the display scale (docs/www-port/look4.md): written after the roles' rules, which are an app's. Three kinds. A button is a quiet,
+/// outlined one; a group of two or three toggles is one segmented control; a longer group is a row of chips. The one solid button is the page's primary link.
+const DISPLAY_BUTTONS_CSS: &str = r#":root button:not(.cui-copy) { box-sizing: border-box; padding: 0 1.1rem; border: 1px solid color-mix(in srgb, var(--cui-fg, CanvasText) 16%, transparent); border-radius: 10px; background: var(--cui-surface, Canvas); color: var(--cui-fg, CanvasText); font-size: 0.95rem; font-weight: 600; box-shadow: none; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+:root button:not(.cui-copy):hover { background: var(--cui-soft, Canvas); border-color: color-mix(in srgb, var(--cui-fg, CanvasText) 34%, transparent); }
+:root button:not(.cui-copy)[aria-pressed="true"] { border-color: var(--cui-accent, LinkText); background: var(--cui-accent-soft, Canvas); color: var(--cui-accent, LinkText); }
+:root [role="group"] > button[aria-pressed]:not(.cui-copy) { border-radius: 999px; font-size: 0.9rem; }
+:root .cui-row[role="group"]:has(> button[aria-pressed]):not(:has(> button:nth-of-type(4))) { display: inline-flex; align-self: flex-start; gap: 2px; margin: 0.4rem 0; padding: 4px; border-radius: 14px; background: color-mix(in srgb, var(--cui-fg, CanvasText) 7%, transparent); }
+:root .cui-row[role="group"]:not(:has(> button:nth-of-type(4))) > button[aria-pressed] { border-color: transparent; border-radius: 10px; background: transparent; color: var(--cui-muted, CanvasText); }
+:root .cui-row[role="group"]:not(:has(> button:nth-of-type(4))) > button[aria-pressed]:hover { color: var(--cui-fg, CanvasText); }
+:root .cui-row[role="group"]:not(:has(> button:nth-of-type(4))) > button[aria-pressed="true"] { background: var(--cui-surface, Canvas); color: var(--cui-fg, CanvasText); box-shadow: 0 1px 3px rgba(18, 20, 23, 0.16); }
+@media (prefers-color-scheme: dark) { :root .cui-row[role="group"]:not(:has(> button:nth-of-type(4))) > button[aria-pressed="true"] { background: color-mix(in srgb, var(--cui-fg, CanvasText) 16%, transparent); box-shadow: none; } }
+@media (max-width: 30rem) { :root .cui-row[role="group"]:has(> button[aria-pressed]):not(:has(> button:nth-of-type(4))) { display: flex; flex-wrap: nowrap; align-self: stretch; } :root .cui-row[role="group"]:not(:has(> button:nth-of-type(4))) > button[aria-pressed] { flex: 1 1 auto; padding: 0.3rem 0.5rem; font-size: 0.85rem; line-height: 1.2; } }
+@media (forced-colors: active) { :root button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -4px; } }
+:root .cui-row[role="group"]:has(> button:nth-of-type(4)) { margin: 0.35rem 0; }
+:root .cui-copy { border: 7px solid transparent; border-radius: 15px; background: #1a212b; background-clip: padding-box; color: #c3ccd8; }
+:root .cui-copy:hover { color: #ffffff; }
+:root details:not(.cui-chart):not(.cui-hint) > summary { border-radius: 10px; border-color: color-mix(in srgb, var(--cui-fg, CanvasText) 16%, transparent); }
+a.cui-link-primary, a.cui-link-secondary { padding: 0 1.15rem; border-radius: 10px; }
+:root a.cui-link-secondary { border-color: color-mix(in srgb, var(--cui-fg, CanvasText) 16%, transparent); }
+"#;
+
 /// The rules of a page's `measure:` and `scale:` (docs/www-port/look.md section 3), written only for a page that declares them, after the baseline and before the theme.
 /// The gutter of a measured page is 1.25 rem (20 px), and the column is `measure` rem wide with the gutters inside it.
 fn look_css(page: &PageParts) -> String {
@@ -753,6 +774,7 @@ fn look_css(page: &PageParts) -> String {
             "[data-style=\"eyebrow\"] { margin-bottom: 0.6rem; }\n",
             "[data-style=\"lead\"] { font-size: 1.125rem; line-height: 1.6; max-width: 34rem; }\n",
         ));
+        css.push_str(DISPLAY_BUTTONS_CSS);
     }
     if css.is_empty() {
         css
