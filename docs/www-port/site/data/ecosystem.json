@@ -174,7 +174,7 @@
       "name": "cancho-table",
       "kind": "tool",
       "stage": "early",
-      "summary": "Select, filter, group and aggregate CSV/TSV for agents; bounded, exact, byte-stable.",
+      "summary": "Select, filter, group and aggregate CSV, JSON lines and Parquet for agents; bounded, exact, byte-stable.",
       "url": "https://github.com/alpibrusl/cancho-table",
       "page": "https://alpibrusl.github.io/cancho-table/",
       "rests_on": [
